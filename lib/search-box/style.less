@@ -25,6 +25,48 @@
       &::placeholder {
         color: var(--text-placeholder);
       }
+      // 隐藏 WebKit 原生 search cancel button，统一用手动实现的清除按钮
+      &::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+        display: none;
+      }
+    }
+
+    // 手动清除按钮
+    &>.wok-ui-ext-search-box-clear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      flex-shrink: 0;
+      user-select: none;
+
+      &>.wok-ui-svg-icon {
+        width: 12px;
+        height: 12px;
+      }
+
+      &:hover {
+        color: var(--text-primary);
+        background: var(--divider-color);
+      }
+
+      &--visible {
+        opacity: 0.6;
+        pointer-events: auto;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
     }
   }
 

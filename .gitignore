@@ -116,3 +116,4 @@ dist
 .pnp.*
 types
 docs-site/.vite
+.DS_Store

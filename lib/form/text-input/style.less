@@ -1,0 +1,65 @@
+// wok-ui-ext 表单控件外观基类，TextInput / Select 共用。
+// 尺寸档位与 Button 完全一致：默认（无 class）/ .wok-ui-ext-small / .wok-ui-ext-large
+.wok-ui-ext-form-control {
+  display: block;
+  width: 100%;
+  padding: var(--padding-xs) var(--padding-md); // 默认：--padding-xs / --padding-md
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-small); // 默认：--font-size-small
+  line-height: var(--line-height-md);
+  background-color: var(--bg-content);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+
+  &:focus-visible,
+  &.focused {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &.invalid {
+    border-color: var(--color-danger);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &::placeholder {
+    color: var(--text-placeholder);
+  }
+
+  // ── 尺寸档位，与 Button 对齐 ──
+  &.wok-ui-ext-small {
+    padding: var(--padding-xxs) var(--padding-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  &.wok-ui-ext-large {
+    padding: var(--padding-sm) var(--padding-lg);
+    font-size: var(--font-size-body);
+  }
+}
+
+// 校验反馈文字：统一使用小号字与危险色（脱离 Form 单独使用时也生效）
+.wok-ui-ext-form-input {
+  > .invalid-feedback {
+    // 左侧缩进与控件内文字的起始位置对齐
+    padding-left: var(--padding-md);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-sm);
+    color: var(--color-danger);
+  }
+
+  // 跟随控件尺寸档位的横向内边距
+  &:has(> .wok-ui-ext-form-control.wok-ui-ext-small) > .invalid-feedback {
+    padding-left: var(--padding-sm);
+  }
+
+  &:has(> .wok-ui-ext-form-control.wok-ui-ext-large) > .invalid-feedback {
+    padding-left: var(--padding-lg);
+  }
+}

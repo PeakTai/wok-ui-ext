@@ -1,3 +1,44 @@
+import { getI18n } from 'wok-ui'
+import type { FormControlSize } from '../form/text-input'
+
+/**
+ * 日期选择器触发器的尺寸 class，尺寸档位与 TextInput / Button 一致
+ */
+export function datePickerSizeClass(size?: FormControlSize): string {
+  return size && size !== 'default' ? `wok-ui-ext-date-picker-trigger--${size}` : ''
+}
+
+/**
+ * 归一化为当月 1 日 00:00
+ */
+export function startOfMonth(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), 1)
+}
+
+/**
+ * 按月比较两个日期：返回负数表示 a 所在月份早于 b，0 表示同月，正数表示晚于
+ */
+export function compareYearMonth(a: Date, b: Date): number {
+  return (a.getFullYear() - b.getFullYear()) * 12 + (a.getMonth() - b.getMonth())
+}
+
+/**
+ * 按当前 i18n 语言格式化年月，如「2026年12月」「December 2026」
+ */
+export function formatYearMonth(date: Date): string {
+  return new Intl.DateTimeFormat(getI18n().getLang(), {
+    year: 'numeric',
+    month: 'long'
+  }).format(date)
+}
+
+/**
+ * 按当前 i18n 语言格式化年份，如「2026年」「2026」
+ */
+export function formatYear(date: Date): string {
+  return new Intl.DateTimeFormat(getI18n().getLang(), { year: 'numeric' }).format(date)
+}
+
 /**
  * 获取指定年月的天数
  */

@@ -1,5 +1,5 @@
-import { DivModule, HBox, Button, Text, Spacer } from 'wok-ui'
-import { Tree, TreeNodeData } from 'wok-ui-ext'
+import { DivModule, HBox, Text, Spacer } from 'wok-ui'
+import { Button, Tree, TreeNodeData } from 'wok-ui-ext'
 
 export default class Demo6 extends DivModule {
   private tree?: Tree<TreeNodeData>

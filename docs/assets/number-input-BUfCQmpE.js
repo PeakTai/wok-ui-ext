@@ -1,0 +1,1 @@
+import{Y as e}from"./markdown-CYQ_bpUj.js";import{n as t,r as n}from"./text-input-DexIPwlR.js";var r=class extends e{constructor(e){super({...e,size:n(e.size)}),t(this.input,e.size)}setValue(e){this.input.value=e==null?``:`${e}`,this.input.dispatchEvent(new Event(`input`))}};export{r as t};

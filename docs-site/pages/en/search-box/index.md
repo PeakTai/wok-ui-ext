@@ -36,6 +36,25 @@ new SearchBox({
 
 <br>
 
+## Sizes
+
+The search box supports `small` / `default` / `large` sizes. Its padding and font size are exactly the same as `Button`, so it lines up with a button of the same size in one row.
+
+```ts
+new SearchBox({
+  size: 'large',
+  placeholder: 'Search...',
+  onSearch: (value) => {}
+})
+```
+
+<br>
+
+```demo @docs/pages/demos/search-box/demo2.ts
+```
+
+<br>
+
 ## Parameters
 
 | Parameter | Type | Default | Description |
@@ -43,4 +62,12 @@ new SearchBox({
 | placeholder | `string` | — | Placeholder |
 | maxLength | `number` | — | Maximum length |
 | value | `string` | — | Default value |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | Size, consistent with `Button` |
 | onSearch | `(value: string) => void` | — | Search callback |
+
+## Methods
+
+| Method | Description |
+|------|------|
+| `setValue(value)` | Set the value without re-rendering; does not trigger `onSearch` |
+| `focus()` | Focus the search box |

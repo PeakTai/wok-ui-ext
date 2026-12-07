@@ -192,9 +192,10 @@ body .markdown-body {
   // 背景交给 .docs-content，避免不透明背景盖住相邻示例组件的阴影
   background-color: transparent;
 
-  // 代码块背景
+  // 代码块：使用与库内输入框一致的大圆角
   pre {
     background-color: var(--bg-body) !important;
+    border-radius: var(--radius-xl);
   }
   code {
     background-color: var(--bg-hover);

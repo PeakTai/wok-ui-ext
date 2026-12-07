@@ -1,7 +1,7 @@
 import { FormInput, getI18n, ValidateResult } from 'wok-ui'
 import { CalendarPanel } from './calendar-panel'
 import { DatePickerLayer } from './layer'
-import { compareDate, combineDateConstraints, formatDate } from './date-utils'
+import { compareDate, combineDateConstraints, datePickerSizeClass, formatDate } from './date-utils'
 
 export class DatePicker extends FormInput {
   private value?: Date
@@ -14,6 +14,10 @@ export class DatePicker extends FormInput {
     private readonly opts: {
       value?: Date
       placeholder?: string
+      /**
+       * 尺寸，与 TextInput / Button 保持一致
+       */
+      size?: 'small' | 'default' | 'large'
       required?: boolean | string
       min?: Date | { min: Date; errMsg: string }
       max?: Date | { max: Date; errMsg: string }
@@ -41,7 +45,11 @@ export class DatePicker extends FormInput {
 
   private buildContent(): void {
     this.addChild({
-      classNames: ['wok-ui-ext-date-picker-trigger', this.opts.disabled ? 'disabled' : ''],
+      classNames: [
+        'wok-ui-ext-date-picker-trigger',
+        datePickerSizeClass(this.opts.size),
+        this.opts.disabled ? 'disabled' : ''
+      ],
       children: this.value ? formatDate(this.value) : (this.opts.placeholder ?? '请选择日期'),
       onClick: () => {
         if (this.opts.disabled) return

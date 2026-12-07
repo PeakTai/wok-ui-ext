@@ -1,7 +1,7 @@
 import { FormInput, getI18n, ValidateResult } from 'wok-ui'
 import { CalendarPanel } from './calendar-panel'
 import { DatePickerLayer } from './layer'
-import { formatDate, compareDate, addMonths, combineDateConstraints } from './date-utils'
+import { formatDate, compareDate, addMonths, combineDateConstraints, datePickerSizeClass } from './date-utils'
 
 export type DateRange = [Date, Date]
 
@@ -18,6 +18,10 @@ export class DateRangePicker extends FormInput {
     private readonly opts: {
       value?: DateRange
       placeholder?: string
+      /**
+       * 尺寸，与 TextInput / Button 保持一致
+       */
+      size?: 'small' | 'default' | 'large'
       required?: boolean | string
       min?: Date | { min: Date; errMsg: string }
       max?: Date | { max: Date; errMsg: string }
@@ -30,7 +34,11 @@ export class DateRangePicker extends FormInput {
     this.el.classList.add('wok-ui-ext-date-picker')
     this.value = opts.value
     this.addChild({
-      classNames: ['wok-ui-ext-date-picker-trigger', this.opts.disabled ? 'disabled' : ''],
+      classNames: [
+        'wok-ui-ext-date-picker-trigger',
+        datePickerSizeClass(this.opts.size),
+        this.opts.disabled ? 'disabled' : ''
+      ],
       children: {
         tag: 'span',
         classNames: 'wok-ui-ext-date-picker-text',

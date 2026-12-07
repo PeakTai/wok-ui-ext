@@ -1,5 +1,12 @@
-import { TextInput, Spacer } from 'wok-ui'
-import { FormItem, Select, showFormModal, showSuccess, Button } from 'wok-ui-ext'
+import {
+  FormItem,
+  Select,
+  TextInput,
+  SpacerRelaxed,
+  showFormModal,
+  showSuccess,
+  Button
+} from 'wok-ui-ext'
 
 export default class Demo2 extends Button {
   constructor() {
@@ -25,7 +32,7 @@ export default class Demo2 extends Button {
                 onChange: val => (formData.name = val)
               })
             }),
-            new Spacer('lg'),
+            new SpacerRelaxed(),
             new FormItem({
               label: 'Department',
               required: true,

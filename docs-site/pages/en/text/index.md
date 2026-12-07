@@ -166,6 +166,30 @@ All text components support the same parameters:
 | color | `string` | — | Text color, accepts any CSS color value; read theme colors via `getTheme()`. Not supported by `DisabledText` |
 | onClick | `(evt: MouseEvent) => void` | — | Click callback |
 
+## Methods
+
+All text components expose the following runtime methods, useful for refreshing content or color without recreating the component:
+
+| Method | Signature | Description |
+|------|------|------|
+| setText | `(text: SubModulesOpt) => void` | Updates the content; same parameter as the constructor's `text`. The previous content modules are destroyed before re-rendering |
+| setColor | `(color?: string) => void` | Updates the text color with any valid CSS color; omit the argument to restore the component's default color |
+
+```ts
+import { getTheme, Title, IconInfoCircle } from 'wok-ui-ext'
+
+const title = new Title('Initial title')
+
+// Update content; modules such as icons are supported as well
+title.setText([new IconInfoCircle(), ' Updated title'])
+
+// Change the color; omit the argument to restore the default
+title.setColor(getTheme().danger)
+title.setColor()
+```
+
+> `DisabledText` inherits both methods, but it represents the disabled state, so calling `setColor` on it is not recommended.
+
 ## Component List
 
 | Component | Tag | Usage |

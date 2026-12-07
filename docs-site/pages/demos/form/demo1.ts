@@ -1,5 +1,13 @@
-import { TextInput, RadioGroup, HBox, Spacer, DivModule } from 'wok-ui'
-import { Form, FormItem, Select, showModal, Button } from 'wok-ui-ext'
+import { RadioGroup, HBox, DivModule } from 'wok-ui'
+import {
+  Form,
+  FormItem,
+  Select,
+  TextInput,
+  SpacerRelaxed,
+  showModal,
+  Button
+} from 'wok-ui-ext'
 
 export default class Demo1 extends DivModule {
   constructor() {
@@ -29,7 +37,7 @@ export default class Demo1 extends DivModule {
               onChange: val => (formData.name = val)
             })
           }),
-          new Spacer('lg'),
+          new SpacerRelaxed(),
           new FormItem({
             label: 'Gender',
             input: new RadioGroup({
@@ -43,7 +51,7 @@ export default class Demo1 extends DivModule {
               onChange: val => (formData.gender = val)
             })
           }),
-          new Spacer('lg'),
+          new SpacerRelaxed(),
           new FormItem({
             label: 'Department',
             required: true,
@@ -60,7 +68,7 @@ export default class Demo1 extends DivModule {
               onChange: val => (formData.department = val)
             })
           }),
-          new Spacer('lg'),
+          new SpacerRelaxed(),
           new FormItem({
             label: 'Email',
             required: true,
@@ -77,7 +85,7 @@ export default class Demo1 extends DivModule {
               onChange: val => (formData.email = val)
             })
           }),
-          new Spacer('lg'),
+          new SpacerRelaxed(),
           new FormItem({
             label: '',
             input: new HBox({

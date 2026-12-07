@@ -1,0 +1,10 @@
+// 复用输入框的基类样式与尺寸档位（单独引入 textarea 子路径时也完整）
+@import '../text-input/style.less';
+
+// 多行文本的差异样式：不使用胶囊圆角，允许纵向拖拽
+.wok-ui-ext-form-control.wok-ui-ext-textarea {
+  border-radius: var(--radius-lg);
+  resize: vertical;
+  font-family: inherit;
+  line-height: var(--line-height-md);
+}

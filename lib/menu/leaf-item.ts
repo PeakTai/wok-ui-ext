@@ -23,11 +23,13 @@ export class LeafItem extends DivModule {
     this.el.dataset.key = item.key
     if (level > 0) this.el.dataset.level = String(level)
 
-    // 图标
-    this.addChild({
-      classNames: 'wok-ui-ext-menu-item-icon',
-      children: item.icon ? resolveIcon(item.icon) : []
-    })
+    // 图标：没有图标时不渲染，避免左侧出现空白占位
+    if (item.icon) {
+      this.addChild({
+        classNames: 'wok-ui-ext-menu-item-icon',
+        children: resolveIcon(item.icon)
+      })
+    }
 
     // 标签
     this.addChild({

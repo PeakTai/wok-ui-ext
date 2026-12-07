@@ -192,6 +192,12 @@ function flipPlacement(p: FloatingPlacement): FloatingPlacement {
  * ```
  */
 export abstract class FloatingLayer extends DivModule {
+  /**
+   * 当前已挂载的浮层，按打开顺序排列（后打开的在末尾）。
+   * 用于处理嵌套浮层：外部点击不关闭"内层浮层所属"的外层浮层，Esc 只关闭最上层。
+   */
+  private static readonly __openLayers: FloatingLayer[] = []
+
   private readonly target?: HTMLElement
   private readonly anchor?: { x: number; y: number }
   private readonly placement: FloatingPlacement
@@ -224,6 +230,7 @@ export abstract class FloatingLayer extends DivModule {
       this.__contentBuilt = true
       this.buildContent()
     }
+    FloatingLayer.__openLayers.push(this)
     this.__setupListeners()
     // 内容刚挂载，等待浏览器完成布局后再定位
     requestAnimationFrame(() => {
@@ -301,6 +308,10 @@ export abstract class FloatingLayer extends DivModule {
   override destroy(): void {
     if (this.__layerDestroyed) return
     this.__layerDestroyed = true
+    const index = FloatingLayer.__openLayers.indexOf(this)
+    if (index >= 0) {
+      FloatingLayer.__openLayers.splice(index, 1)
+    }
     this.__cleanupListeners()
     this.onClose?.()
     super.destroy()
@@ -348,13 +359,30 @@ export abstract class FloatingLayer extends DivModule {
     // 此时冒泡到 document 的事件不应被当作"点击外部"处理
     if (!target || !target.isConnected) return
     if (this.containsTarget(target)) return
+    // 点击落在比当前浮层更晚打开的浮层内（如浮层内嵌的下拉框），当前浮层不应关闭
+    if (this.__isInsideUpperLayer(target)) return
     this.destroy()
   }
 
-  private __handleKeydown(e: KeyboardEvent): void {
-    if (e.key === 'Escape') {
-      this.destroy()
+  /**
+   * 点击目标是否位于比当前浮层更晚上打开的浮层内
+   */
+  private __isInsideUpperLayer(target: Node): boolean {
+    const layers = FloatingLayer.__openLayers
+    for (let i = layers.indexOf(this) + 1; i < layers.length; i++) {
+      if (layers[i].el.contains(target)) {
+        return true
+      }
     }
+    return false
+  }
+
+  private __handleKeydown(e: KeyboardEvent): void {
+    if (e.key !== 'Escape') return
+    // 只有最上层浮层响应 Esc，嵌套时先关闭内层
+    const layers = FloatingLayer.__openLayers
+    if (layers[layers.length - 1] !== this) return
+    this.destroy()
   }
 
   // ─── 定位计算 ──────────────────────────────────────

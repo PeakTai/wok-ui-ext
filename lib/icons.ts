@@ -60,7 +60,8 @@ export class IconSearch extends SvgIcon {
 export class IconChevronLeft extends SvgIcon {
   constructor() {
     super(
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>'
+      // polyline 上显式声明 fill="none"，避免被 SvgIcon 统一设置的 fill 覆盖成实心
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline fill="none" points="15 18 9 12 15 6"></polyline></svg>'
     )
   }
 }
@@ -68,7 +69,38 @@ export class IconChevronLeft extends SvgIcon {
 export class IconChevronRight extends SvgIcon {
   constructor() {
     super(
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>'
+      // polyline 上显式声明 fill="none"，避免被 SvgIcon 统一设置的 fill 覆盖成实心
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline fill="none" points="9 18 15 12 9 6"></polyline></svg>'
+    )
+  }
+}
+
+export class IconAngleLeft extends SvgIcon {
+  // Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com
+  // License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+  constructor() {
+    super(
+      '<svg viewBox="0 0 256 512" fill="currentColor"><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>'
+    )
+  }
+}
+
+export class IconAnglesLeft extends SvgIcon {
+  // Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com
+  // License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+  constructor() {
+    super(
+      '<svg viewBox="0 0 448 512" fill="currentColor"><path d="M223.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L319.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L393.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34zm-192 0l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>'
+    )
+  }
+}
+
+export class IconAnglesRight extends SvgIcon {
+  // Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com
+  // License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+  constructor() {
+    super(
+      '<svg viewBox="0 0 448 512" fill="currentColor"><path d="M384 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9L287.9 256l-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L214.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6-.2 34zm-192 0l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9L96.3 256l-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L22.7 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6-.2 34z"/></svg>'
     )
   }
 }
@@ -214,9 +246,11 @@ export class IconLock extends SvgIcon {
 }
 
 export class IconAngleRight extends SvgIcon {
+  // Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com
+  // License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
   constructor() {
     super(
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>'
+      '<svg viewBox="0 0 256 512" fill="currentColor"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9L127.7 256l-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"/></svg>'
     )
   }
 }

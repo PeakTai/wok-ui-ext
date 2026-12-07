@@ -1,36 +1,111 @@
-// wok-ui-ext 的 Select：内部用一层 wrapper 只包裹原生 select，主题色箭头挂在 wrapper 上
-.wok-ui-ext-select-wrap {
-  position: relative;
+// 复用表单控件外观基类（.wok-ui-ext-form-control 及其尺寸档位）。
+// 这样单独引入 form/select 子路径时也能拿到完整样式。
+@import '../text-input/style.less';
 
-  // 覆盖 wok-ui 原生的固定灰色箭头（data URI SVG 无法使用 CSS 变量控制颜色）
-  > select.wok-ui-select {
-    background-image: none;
+// ─── Select 触发器 ────────────────────────────────
+.wok-ui-ext-select {
+  display: block;
+  max-width: 100%;
+  // 作为 flex 子项时允许被压缩，配合触发器内文字的 ellipsis 实现截断
+  min-width: 0;
+}
 
-    & > option,
-    & > optgroup {
-      color: var(--text-primary);
-    }
+.wok-ui-ext-select .wok-ui-ext-select-trigger {
+  // 覆盖 .wok-ui-ext-form-control 的 block 布局，改为和 Button 一致的 inline-flex
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    border-color: var(--color-primary);
   }
 
-  // 下拉箭头：wrapper 只包裹 select 本身，invalid-feedback 在 wrapper 之外，
-  // 因此校验反馈出现时箭头仍保持在 select 的垂直中心，不会偏移
-  &::after {
-    content: '';
-    position: absolute;
-    right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 10px;
-    height: 10px;
-    background-color: var(--color-primary);
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background-color: var(--bg-hover);
+  }
+
+  &.placeholder > .wok-ui-ext-select-label {
+    color: var(--text-placeholder);
+  }
+
+  // 文字：占满剩余空间，过长自动省略
+  > .wok-ui-ext-select-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // 下拉箭头：SVG 使用 currentColor，颜色完全跟随主题
+  > .wok-ui-svg-icon {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    // wok-ui 图标内部 svg 以 1em 定高，这里用字号 token 固定箭头尺寸，避免随输入框尺寸变化
+    font-size: var(--font-size-small);
+    line-height: 1;
+    margin-left: var(--gap-xs);
+    color: var(--text-muted);
     pointer-events: none;
-    mask-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M3,5 L8,11 L13,5' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3e%3c/svg%3e");
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: contain;
-    -webkit-mask-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M3,5 L8,11 L13,5' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3e%3c/svg%3e");
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    -webkit-mask-size: contain;
+    transition: transform var(--transition-speed), color var(--transition-speed);
+  }
+
+  &:hover > .wok-ui-svg-icon {
+    color: var(--color-primary);
+  }
+
+  &.open > .wok-ui-svg-icon {
+    transform: rotate(180deg);
+    color: var(--color-primary);
+  }
+}
+
+// ─── Select 下拉层 ────────────────────────────────
+.wok-ui-ext-select-layer {
+  min-width: 120px;
+  max-height: 280px;
+  overflow-y: auto;
+  // 滚动条跟随主题令牌，深色主题下不会出现白色轨道
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  padding: var(--padding-xs) 0;
+  background: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+
+  .wok-ui-ext-select-option {
+    padding: var(--padding-sm) var(--padding-md);
+    font-size: var(--font-size-small);
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background var(--transition-speed) ease;
+
+    &.active,
+    &:hover {
+      background: var(--bg-hover);
+    }
+
+    &.selected {
+      color: var(--color-primary);
+      font-weight: var(--font-weight-medium);
+    }
+
+    &.disabled {
+      color: var(--text-disabled);
+      cursor: not-allowed;
+
+      &.active,
+      &:hover {
+        background: transparent;
+      }
+    }
   }
 }

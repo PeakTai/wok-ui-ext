@@ -20,7 +20,8 @@
     align-items: center;
     padding: var(--padding-sm) var(--padding-md);
     margin: 2px 0;
-    border-radius: var(--radius-md);
+    // 悬浮态与选中态保持同一大圆角，避免 hover 时形状跳变
+    border-radius: var(--radius-xl);
     cursor: pointer;
     transition: all var(--transition-speed) ease;
     color: var(--text-secondary);
@@ -38,7 +39,6 @@
       background: var(--bg-active);
       color: var(--color-primary-dark);
       box-shadow: inset 3px 0 0 var(--color-primary);
-      border-radius: var(--radius-xl);
     }
 
     // 子菜单头部 — 有子节点选中时高亮
@@ -86,7 +86,8 @@
     width: 16px;
     height: 16px;
     flex-shrink: 0;
-    font-size: var(--font-size-xs);
+    // 与图标尺寸对齐，箭头随字号缩放
+    font-size: var(--font-size-small);
     color: var(--text-muted);
     transition: transform 0.2s ease;
   }
@@ -103,7 +104,8 @@
     > .wok-ui-ext-menu-item,
     > .wok-ui-ext-menu-submenu > .wok-ui-ext-menu-item {
       padding: var(--padding-sm) var(--padding-md) var(--padding-sm) var(--padding-lg);
-      border-radius: var(--radius-sm);
+      // 子级同样使用大圆角，保持悬浮与选中态一致
+      border-radius: var(--radius-xl);
       font-size: var(--font-size-xs);
       font-weight: var(--font-weight-normal);
       letter-spacing: 0;
@@ -119,7 +121,6 @@
         color: var(--color-primary-dark);
         box-shadow: inset 3px 0 0 var(--color-primary);
         font-weight: var(--font-weight-medium);
-        border-radius: var(--radius-xl);
       }
 
       .wok-ui-ext-menu-item-icon {

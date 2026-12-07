@@ -1,4 +1,4 @@
-import { TextInput } from 'wok-ui'
+import { TextInput } from '../form/text-input'
 import { Form, FormItem } from '../form'
 import { showModal } from '../modal'
 /**

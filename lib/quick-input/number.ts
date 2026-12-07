@@ -1,4 +1,4 @@
-import { NumberInput } from 'wok-ui'
+import { NumberInput } from '../form/number-input'
 import { Form, FormItem } from '../form'
 import { showModal } from '../modal'
 

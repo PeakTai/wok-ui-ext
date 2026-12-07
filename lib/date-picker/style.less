@@ -14,7 +14,7 @@
   min-width: 160px;
   padding: var(--padding-xs) var(--padding-md);
   border: 1px solid var(--border-medium);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-full);
   font-size: var(--font-size-small);
   line-height: var(--line-height-md);
   color: var(--text-primary);
@@ -22,6 +22,19 @@
   transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
   cursor: pointer;
   white-space: nowrap;
+
+  // ── 尺寸档位，与 TextInput / Button 对齐 ──
+  &.wok-ui-ext-date-picker-trigger--small {
+    min-width: 120px;
+    padding: var(--padding-xxs) var(--padding-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  &.wok-ui-ext-date-picker-trigger--large {
+    min-width: 200px;
+    padding: var(--padding-sm) var(--padding-lg);
+    font-size: var(--font-size-body);
+  }
 
   &:hover {
     border-color: var(--color-primary);
@@ -68,6 +81,12 @@
   margin-bottom: var(--gap-md);
   padding: 0 var(--padding-xxs);
 
+  .wok-ui-ext-calendar-nav-group {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xxs);
+  }
+
   .wok-ui-ext-calendar-nav-btn {
     display: flex;
     align-items: center;
@@ -76,7 +95,7 @@
     height: 28px;
     border-radius: var(--radius-sm);
     color: var(--text-tertiary);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-small);
     cursor: pointer;
     transition: background var(--transition-speed), color var(--transition-speed);
 
@@ -192,12 +211,74 @@
   }
 }
 
+// ─── 月份面板 ────────────────────────────────────────
+
+.wok-ui-ext-month-panel {
+  padding: var(--padding-md) var(--padding-lg) var(--padding-lg);
+  width: 304px;
+}
+
+.wok-ui-ext-month-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-xs);
+}
+
+.wok-ui-ext-month-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  font-size: var(--font-size-small);
+  color: var(--text-primary);
+  // 与按钮、下拉等控件保持一致的大圆角胶囊风格
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--transition-speed), color var(--transition-speed);
+
+  &:hover:not(.disabled):not(.selected) {
+    background: var(--bg-hover);
+  }
+
+  // 本月
+  &.current:not(.selected) {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+    border: 1px solid var(--color-primary);
+  }
+
+  // 选中
+  &.selected {
+    background: var(--color-primary);
+    color: var(--text-inverse);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  // 禁用
+  &.disabled {
+    color: var(--text-disabled);
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+
 // ─── Range Picker ────────────────────────────────────
 
 .wok-ui-ext-date-range-picker {
   .wok-ui-ext-date-picker-trigger {
     min-width: 240px;
     width: auto;
+  }
+
+  .wok-ui-ext-date-picker-trigger--small {
+    min-width: 200px;
+  }
+
+  .wok-ui-ext-date-picker-trigger--large {
+    min-width: 280px;
   }
 }
 
@@ -214,25 +295,28 @@
 .wok-ui-ext-time-panel {
   display: flex;
   align-items: center;
-  gap: var(--gap-xs);
+  gap: var(--gap-xxs);
   margin-right: auto;
-}
 
-.wok-ui-ext-time-select {
-  height: 32px;
-  padding: 0 var(--padding-xs);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-small);
-  color: var(--text-primary);
-  background: var(--bg-content);
-  cursor: pointer;
-  outline: none;
-  transition: border-color var(--transition-speed);
+  // 时间下拉复用 ext Select，压缩为与「确定」按钮等高的紧凑尺寸
+  .wok-ui-ext-select {
+    width: 68px;
+    flex-shrink: 0;
+  }
 
-  &:hover,
-  &:focus {
-    border-color: var(--color-primary);
+  .wok-ui-ext-select-trigger {
+    width: 100%;
+    justify-content: center;
+    padding: var(--padding-xxs) var(--padding-xs);
+    font-size: var(--font-size-small);
+  }
+
+  .wok-ui-ext-select-label {
+    flex: none;
+  }
+
+  .wok-ui-ext-select-trigger > .wok-ui-svg-icon {
+    margin-left: var(--gap-xxs);
   }
 }
 

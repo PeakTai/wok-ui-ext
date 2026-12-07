@@ -1,10 +1,10 @@
 import { DivModule } from 'wok-ui'
 import { MenuItemData, ItemContext } from './types'
-import { getArrowSvg, hasSelectedDescendant } from './utils'
+import { hasSelectedDescendant } from './utils'
 import { LeafItem } from './leaf-item'
 import { showContextMenu, ContextMenuItem } from '../context-menu'
 import { attachTooltip, TooltipBinding } from '../tooltip'
-import { resolveIcon } from '../icons'
+import { IconChevronRight, resolveIcon } from '../icons'
 
 /**
  * 子菜单模块。
@@ -34,11 +34,13 @@ export class SubMenuComp extends DivModule {
     this.addChild({
       classNames: headerClasses,
       children: add => {
-        // 图标
-        add({
-          classNames: 'wok-ui-ext-menu-item-icon',
-          children: item.icon ? resolveIcon(item.icon) : []
-        })
+        // 图标：没有图标时不渲染，避免左侧出现空白占位
+        if (item.icon) {
+          add({
+            classNames: 'wok-ui-ext-menu-item-icon',
+            children: resolveIcon(item.icon)
+          })
+        }
         // 标签
         add({
           classNames: 'wok-ui-ext-menu-item-label',
@@ -47,7 +49,7 @@ export class SubMenuComp extends DivModule {
         // 展开箭头
         add({
           classNames: 'wok-ui-ext-menu-item-arrow',
-          innerHTML: getArrowSvg()
+          children: new IconChevronRight()
         })
       }
     })

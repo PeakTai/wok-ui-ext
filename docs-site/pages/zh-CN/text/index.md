@@ -166,6 +166,30 @@ new BodyText({
 | color | `string` | — | 文字颜色，可传任意 CSS 颜色值，建议从 `getTheme()` 获取主题色；`DisabledText` 不支持 |
 | onClick | `(evt: MouseEvent) => void` | — | 点击回调 |
 
+## 方法
+
+所有文本组件都提供以下运行时方法，适合在不重建组件的情况下动态刷新内容与颜色：
+
+| 方法 | 签名 | 说明 |
+|------|------|------|
+| setText | `(text: SubModulesOpt) => void` | 更新文本内容，参数与构造函数的 `text` 一致；旧内容模块会被销毁后重新渲染 |
+| setColor | `(color?: string) => void` | 修改文字颜色，支持任意合法 CSS 颜色值；不传参则恢复组件默认颜色 |
+
+```ts
+import { getTheme, Title, IconInfoCircle } from 'wok-ui-ext'
+
+const title = new Title('初始标题')
+
+// 更新内容，同样支持嵌入图标等模块
+title.setText([new IconInfoCircle(), ' 已更新标题'])
+
+// 修改颜色；不传参恢复默认颜色
+title.setColor(getTheme().danger)
+title.setColor()
+```
+
+> `DisabledText` 同样继承这两个方法，但它的语义是禁用状态，不建议调用 `setColor` 覆盖禁用色。
+
 ## 组件列表
 
 | 组件 | 标签 | 用途 |

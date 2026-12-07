@@ -1,6 +1,6 @@
 ---
 title: 表单
-order: 61
+order: 66
 category: 数据录入
 icon: fa-edit
 description: 表单组件
@@ -8,7 +8,9 @@ description: 表单组件
 
 # 表单
 
-wok-ui-ext 在 wok-ui 表单体系之上，扩展了 `Form`、`FormItem` 与 `Select` 三个组件，用于更快捷地搭建带标题的表单布局，并通过全局样式对 wok-ui 原生表单输入控件做了风格统一覆盖。此外还提供了 `showFormModal` 快捷函数，用于在模态框中内嵌表单。
+wok-ui-ext 在 wok-ui 表单体系之上，扩展了 `Form` 与 `FormItem` 组件，用于更快捷地搭建带标题、统一布局的表单。此外还提供了 `showFormModal` 快捷函数，用于在模态框中内嵌表单。
+
+> 说明：wok-ui-ext 不再通过全局样式覆盖 wok-ui 的原生表单控件。需要 ext 风格请使用「文本输入」「数字输入」「下拉选择」三个独立文档页面提供的组件；直接使用 wok-ui 的组件时，会保持 wok-ui 原本的外观。
 
 ## 扩展的 Form 与 FormItem
 
@@ -37,43 +39,13 @@ wok-ui-ext 在 wok-ui 表单体系之上，扩展了 `Form`、`FormItem` 与 `Se
 
 > 注意：`FormItem` 只是容器，它内部的输入控件依然会被 `Form` 递归识别并参与整体校验，无需额外处理。
 
-## 样式覆盖
-
-wok-ui-ext 通过 `lib/global.less` 对 wok-ui 原生表单控件（`.wok-ui-input`、`select.wok-ui-select`）做了全局样式覆盖：
-
-- 输入框、下拉框宽度铺满容器，圆角加大，边框、背景、占位符颜色全部跟随主题 CSS 变量
-- 聚焦时显示主题色边框与柔和阴影
-
-这些覆盖是全局生效的，项目中任何 wok-ui 表单输入控件都会自动获得统一的风格，无需逐个配置。
-
-## 扩展的 Select
-
-wok-ui 自带的 `Select` 使用固定颜色的默认箭头，无法与 wok-ui-ext 的主题化风格统一。wok-ui-ext 因此提供了自己的 `Select` 组件，用法与 wok-ui 的 `Select` 完全一致，可直接替换。
-
-与 wok-ui `Select` 的区别：
-
-- **主题色箭头**：下拉箭头使用主题色（跟随 `--color-primary`），而不是 wok-ui 的固定灰色箭头，与输入框聚焦色、按钮等主题化元素保持一致
-- **箭头定位不偏移**：箭头挂在内部一层只包裹 select 的 wrapper 上。校验失败出现反馈提示（`invalid-feedback`）时，箭头依然保持在 select 的垂直中心，不会因为容器被反馈撑高而偏移
-- **行为完全兼容**：组件继承 wok-ui 的 `FormInput`，参与 `Form` 整体校验、显示校验反馈等行为与 wok-ui `Select` 一致
-
-| 参数 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | 尺寸 |
-| `required` | `boolean \| string` | `false` | 是否必填，为字符串时作为错误提示文案 |
-| `disabled` | `boolean` | `false` | 是否禁用 |
-| `value` | `string` | — | 默认选中的值 |
-| `options` | `Array<{ label: string; value: string } \| string>` | — | 选项列表，字符串会同时用作 `label` 与 `value` |
-| `onChange` | `(val: string) => void` | — | 选中值变化时回调 |
-
-> 注意：`Select` 需要从 wok-ui-ext 导入（`import { Select } from 'wok-ui-ext'`），wok-ui 自带的 `Select` 不在 wok-ui-ext 中。
-
 ## 完整示例
 
-下面是一个综合示例：使用扩展的 `Form` + `FormItem` 组合 wok-ui 的 `TextInput`、`RadioGroup` 以及 wok-ui-ext 的 `Select` 等表单项，包含必填、长度、格式校验。点击提交后，表单会先整体校验，全部通过后弹出一个模态框，以格式化 JSON 的形式展示提交的数据。
+下面是一个综合示例：使用扩展的 `Form` + `FormItem` 组合 wok-ui-ext 的 `TextInput`、`Select` 以及 wok-ui 的 `RadioGroup` 等表单项，包含必填、长度、格式校验。点击提交后，表单会先整体校验，全部通过后弹出一个模态框，以格式化 JSON 的形式展示提交的数据。
 
 ```ts
-import { TextInput, RadioGroup, HBox, Spacer } from 'wok-ui'
-import { Form, FormItem, Select, showModal, Button } from 'wok-ui-ext'
+import { RadioGroup, HBox } from 'wok-ui'
+import { Form, FormItem, TextInput, Select, SpacerRelaxed, showModal, Button } from 'wok-ui-ext'
 
 const formData = {
   name: '',
@@ -98,7 +70,7 @@ new Form({
         onChange: val => (formData.name = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: 'Gender',
       input: new RadioGroup({
@@ -112,7 +84,7 @@ new Form({
         onChange: val => (formData.gender = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: 'Department',
       required: true,
@@ -129,7 +101,7 @@ new Form({
         onChange: val => (formData.department = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: 'Email',
       required: true,
@@ -146,7 +118,7 @@ new Form({
         onChange: val => (formData.email = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: '',
       input: new HBox({
@@ -207,7 +179,7 @@ showFormModal({
         onChange: val => (formData.name = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: 'Department',
       required: true,

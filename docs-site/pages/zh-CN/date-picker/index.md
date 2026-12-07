@@ -24,6 +24,31 @@ new DatePicker({ placeholder: 'Choose a date' })
 ```demo @docs/pages/demos/date-picker/demo1.ts
 ```
 
+面板头部提供两组导航按钮：单箭头切换上一月 / 下一月，双箭头快速切换上一年 / 下一年。
+
+<br>
+
+## 尺寸
+
+支持 `small` / `default` / `large` 三种尺寸，内边距与字号全部取自全局 token，与 `TextInput`、`Button` 完全一致：
+
+| 尺寸 | 纵向内边距 | 横向内边距 | 字号 |
+|------|-----------|-----------|------|
+| `small` | `--padding-xxs` | `--padding-sm` | `--font-size-xs` |
+| `default` | `--padding-xs` | `--padding-md` | `--font-size-small` |
+| `large` | `--padding-sm` | `--padding-lg` | `--font-size-body` |
+
+`DatePicker`、`DateRangePicker`、`DateTimePicker` 均支持该参数。
+
+```ts
+new DatePicker({ size: 'large' })
+```
+
+<br>
+
+```demo @docs/pages/demos/date-picker/demo9.ts
+```
+
 <br>
 
 ## 日期范围
@@ -169,6 +194,7 @@ new DateRangePicker({
 |------|------|--------|------|
 | value | `Date` | — | 初始日期 |
 | placeholder | `string` | `请选择日期` | 占位提示文字 |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | 尺寸，与 `TextInput` / `Button` 一致 |
 | required | `boolean \| string` | — | 是否必填，字符串为自定义错误信息 |
 | min | `Date \| { min: Date; errMsg: string }` | — | 最小可选日期 |
 | max | `Date \| { max: Date; errMsg: string }` | — | 最大可选日期 |
@@ -182,6 +208,7 @@ new DateRangePicker({
 |------|------|--------|------|
 | value | `Date` | — | 初始日期时间（含时分） |
 | placeholder | `string` | `请选择日期时间` | 占位提示文字 |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | 尺寸，与 `TextInput` / `Button` 一致 |
 | required | `boolean \| string` | — | 是否必填，字符串为自定义错误信息 |
 | min | `Date \| { min: Date; errMsg: string }` | — | 最小日期时间，面板按天禁用、校验按完整时间比较 |
 | max | `Date \| { max: Date; errMsg: string }` | — | 最大日期时间，面板按天禁用、校验按完整时间比较 |
@@ -197,6 +224,7 @@ new DateRangePicker({
 |------|------|--------|------|
 | value | `[Date, Date]` | — | 初始日期范围 |
 | placeholder | `string` | `请选择日期范围` | 占位提示文字 |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | 尺寸，与 `TextInput` / `Button` 一致 |
 | required | `boolean \| string` | — | 是否必填，字符串为自定义错误信息 |
 | min | `Date \| { min: Date; errMsg: string }` | — | 最小可选日期 |
 | max | `Date \| { max: Date; errMsg: string }` | — | 最大可选日期 |

@@ -1,6 +1,6 @@
 ---
 title: Form
-order: 61
+order: 66
 category: Data Entry
 icon: fa-edit
 description: Form component
@@ -8,7 +8,9 @@ description: Form component
 
 # Form
 
-On top of the wok-ui form system, wok-ui-ext extends three components: `Form`, `FormItem` and `Select`, for building labeled form layouts more quickly, and applies a unified style override to wok-ui native form input controls through global styles. It also provides the `showFormModal` shortcut function for embedding a form in a modal.
+On top of the wok-ui form system, wok-ui-ext extends the `Form` and `FormItem` components for building labeled, consistently laid out forms more quickly. It also provides the `showFormModal` shortcut function for embedding a form in a modal.
+
+> Note: wok-ui-ext no longer overrides wok-ui native form controls through global styles. For the ext style, use the components documented in the separate Text Input / Number Input / Select pages; wok-ui components keep their original appearance.
 
 ## Extended Form and FormItem
 
@@ -37,43 +39,13 @@ The remaining options (`children`, `onSubmit`, `autocomplete`, `feedbackMode`, e
 
 > Note: `FormItem` is only a container. The input control inside it is still recursively recognized by the `Form` and participates in the overall validation, with no extra handling needed.
 
-## Style Override
-
-wok-ui-ext overrides the styles of wok-ui native form controls (`.wok-ui-input`, `select.wok-ui-select`) globally via `lib/global.less`:
-
-- Input and select widths fill the container, with a larger corner radius; border, background and placeholder colors all follow the theme CSS variables
-- Shows the theme-colored border and a soft shadow on focus
-
-These overrides take effect globally. Any wok-ui form input control in a project automatically gets a unified style without per-item configuration.
-
-## Extended Select
-
-The `Select` built into wok-ui uses a fixed-color default arrow that cannot be unified with wok-ui-ext's themed style. wok-ui-ext therefore provides its own `Select` component with usage identical to wok-ui's `Select`, so it can be used as a drop-in replacement.
-
-Differences from the wok-ui `Select`:
-
-- **Theme-colored arrow**: the dropdown arrow uses the theme color (following `--color-primary`) instead of wok-ui's fixed gray arrow, staying consistent with themed elements such as the input focus color and buttons
-- **No arrow position offset**: the arrow is attached to an inner wrapper that only wraps the select. When validation feedback (`invalid-feedback`) appears after a failed validation, the arrow stays vertically centered in the select and is not offset by the container being expanded by the feedback
-- **Fully compatible behavior**: the component inherits wok-ui's `FormInput`, participating in the `Form` overall validation and showing validation feedback exactly like the wok-ui `Select`
-
-| Parameter | Type | Default | Description |
-|------|------|--------|------|
-| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Size |
-| `required` | `boolean \| string` | `false` | Whether required; when a string, it is used as the error message |
-| `disabled` | `boolean` | `false` | Whether disabled |
-| `value` | `string` | — | Default selected value |
-| `options` | `Array<{ label: string; value: string } \| string>` | — | Option list; a string is used as both `label` and `value` |
-| `onChange` | `(val: string) => void` | — | Callback when the selected value changes |
-
-> Note: `Select` must be imported from wok-ui-ext (`import { Select } from 'wok-ui-ext'`); wok-ui's built-in `Select` is not included in wok-ui-ext.
-
 ## Complete Example
 
-Here is a comprehensive example: it combines the extended `Form` + `FormItem` with wok-ui's `TextInput`, `RadioGroup` and wok-ui-ext's `Select` form items, including required, length and format validation. After clicking submit, the form is first validated as a whole; when everything passes, a modal pops up showing the submitted data as formatted JSON.
+Here is a comprehensive example: it combines the extended `Form` + `FormItem` with wok-ui-ext's `TextInput` and `Select` as well as wok-ui's `RadioGroup` form items, including required, length and format validation. After clicking submit, the form is first validated as a whole; when everything passes, a modal pops up showing the submitted data as formatted JSON.
 
 ```ts
-import { TextInput, RadioGroup, HBox, Spacer } from 'wok-ui'
-import { Form, FormItem, Select, showModal, Button } from 'wok-ui-ext'
+import { RadioGroup, HBox } from 'wok-ui'
+import { Form, FormItem, TextInput, Select, SpacerRelaxed, showModal, Button } from 'wok-ui-ext'
 
 const formData = {
   name: '',
@@ -98,7 +70,7 @@ new Form({
         onChange: val => (formData.name = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: 'Gender',
       input: new RadioGroup({
@@ -112,7 +84,7 @@ new Form({
         onChange: val => (formData.gender = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: 'Department',
       required: true,
@@ -129,7 +101,7 @@ new Form({
         onChange: val => (formData.department = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: 'Email',
       required: true,
@@ -146,7 +118,7 @@ new Form({
         onChange: val => (formData.email = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: '',
       input: new HBox({
@@ -207,7 +179,7 @@ showFormModal({
         onChange: val => (formData.name = val)
       })
     }),
-    new Spacer('lg'),
+    new SpacerRelaxed(),
     new FormItem({
       label: 'Department',
       required: true,

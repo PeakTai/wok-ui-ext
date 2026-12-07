@@ -1,4 +1,5 @@
 import { FullRenderingModule, SubModulesOpt } from 'wok-ui'
+import { IconAngleLeft, IconAngleRight, IconAnglesLeft, IconAnglesRight } from '../icons'
 import {
   CalendarDay,
   compareDate,
@@ -60,18 +61,38 @@ export class CalendarPanel extends FullRenderingModule {
       classNames: 'wok-ui-ext-calendar-header',
       children: [
         {
-          classNames: 'wok-ui-ext-calendar-nav-btn',
-          children: '◀',
-          onClick: () => this.goToPrevMonth()
+          classNames: 'wok-ui-ext-calendar-nav-group',
+          children: [
+            {
+              classNames: 'wok-ui-ext-calendar-nav-btn',
+              children: new IconAnglesLeft(),
+              onClick: () => this.goToPrevYear()
+            },
+            {
+              classNames: 'wok-ui-ext-calendar-nav-btn',
+              children: new IconAngleLeft(),
+              onClick: () => this.goToPrevMonth()
+            }
+          ]
         },
         {
           classNames: 'wok-ui-ext-calendar-month-label',
           children: `${this.year}年 ${MONTH_NAMES[this.month]}`
         },
         {
-          classNames: 'wok-ui-ext-calendar-nav-btn',
-          children: '▶',
-          onClick: () => this.goToNextMonth()
+          classNames: 'wok-ui-ext-calendar-nav-group',
+          children: [
+            {
+              classNames: 'wok-ui-ext-calendar-nav-btn',
+              children: new IconAngleRight(),
+              onClick: () => this.goToNextMonth()
+            },
+            {
+              classNames: 'wok-ui-ext-calendar-nav-btn',
+              children: new IconAnglesRight(),
+              onClick: () => this.goToNextYear()
+            }
+          ]
         }
       ]
     }
@@ -195,6 +216,18 @@ export class CalendarPanel extends FullRenderingModule {
     for (const el of this.dayCellMap.values()) {
       el.classList.remove('in-range-hover')
     }
+  }
+
+  private goToPrevYear(): void {
+    this.year -= 1
+    this.render()
+    this.onMonthChange?.(this.year, this.month)
+  }
+
+  private goToNextYear(): void {
+    this.year += 1
+    this.render()
+    this.onMonthChange?.(this.year, this.month)
   }
 
   private goToPrevMonth(): void {

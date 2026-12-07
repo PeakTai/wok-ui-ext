@@ -2,12 +2,14 @@
 // 利用 replaceByBody + className（挂载在模态框容器上）实现全屏预览
 
 // 预览模式下覆盖模态框容器：全屏、居中
+// 注意：align-items 必须用 stretch，让 body 撑满容器高度，
+// 这样 body 内部的图片才能基于正确的父容器高度做 max-height 约束
 .wok-ui-ext-modal-overlay .wok-ui-ext-modal-container.wok-ui-ext-preview-active {
   max-width: none;
   width: 100vw;
   height: 100vh;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   position: relative;
 }
@@ -41,7 +43,7 @@
   }
 }
 
-// 图片容器
+// 图片容器：占满全屏，内部 flex 垂直居中图片组
 .wok-ui-ext-preview-body {
   display: flex;
   flex-direction: column;
@@ -49,20 +51,24 @@
   justify-content: center;
   width: 100%;
   height: 100%;
+  padding: 20px 80px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-// 页码指示
+// 页码指示：不收缩
 .wok-ui-ext-preview-counter {
+  flex-shrink: 0;
   margin-bottom: var(--gap-sm);
   color: rgba(255, 255, 255, 0.7);
   font-size: var(--font-size-small);
   user-select: none;
 }
 
-// 图片
+// 图片：自适应容器，保持比例，在可用空间内居中显示
 .wok-ui-ext-preview-img {
   max-width: 100%;
-  max-height: 100%;
+  max-height: calc(100vh - 100px);
   object-fit: contain;
   animation: wok-ui-ext-preview-zoom-in 0.25s ease;
   user-select: none;

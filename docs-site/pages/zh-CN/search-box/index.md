@@ -36,6 +36,25 @@ new SearchBox({
 
 <br>
 
+## 尺寸
+
+搜索框支持 `small` / `default` / `large` 三种尺寸，内边距与字号和 `Button` 完全一致，可与同尺寸按钮放在同一行对齐。
+
+```ts
+new SearchBox({
+  size: 'large',
+  placeholder: 'Search...',
+  onSearch: (value) => {}
+})
+```
+
+<br>
+
+```demo @docs/pages/demos/search-box/demo2.ts
+```
+
+<br>
+
 ## 参数
 
 | 参数 | 类型 | 默认值 | 说明 |
@@ -43,4 +62,12 @@ new SearchBox({
 | placeholder | `string` | — | 占位符 |
 | maxLength | `number` | — | 最大长度 |
 | value | `string` | — | 默认值 |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | 尺寸，与 `Button` 一致 |
 | onSearch | `(value: string) => void` | — | 搜索回调 |
+
+## 方法
+
+| 方法 | 说明 |
+|------|------|
+| `setValue(value)` | 设置搜索框的值（无需重新渲染），不会触发 `onSearch` |
+| `focus()` | 让搜索框获得焦点 |

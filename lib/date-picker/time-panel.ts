@@ -1,11 +1,12 @@
 import { DivModule } from 'wok-ui'
+import { Select } from '../form/select'
 
 /**
- * 时间选择控件：小时 + 分钟两个下拉框。
+ * 时间选择控件：小时 + 分钟两个下拉框，下拉框复用 ext Select。
  */
 export class TimePanel extends DivModule {
-  private hourSelect!: HTMLSelectElement
-  private minuteSelect!: HTMLSelectElement
+  private hourSelect!: Select
+  private minuteSelect!: Select
 
   constructor(
     private readonly opts: {
@@ -24,59 +25,37 @@ export class TimePanel extends DivModule {
       minutes.push(m)
     }
 
+    this.hourSelect = new Select({
+      ariaLabel: '小时',
+      options: hours.map(h => ({ label: TimePanel.pad(h), value: String(h) })),
+      value: String(opts.hour),
+      onChange: () => this.emitChange()
+    })
+    this.minuteSelect = new Select({
+      ariaLabel: '分钟',
+      options: minutes.map(m => ({ label: TimePanel.pad(m), value: String(m) })),
+      // 目标值可能与 minuteStep 不对齐，回落到首个选项
+      value: String(minutes.includes(opts.minute) ? opts.minute : (minutes[0] ?? 0)),
+      onChange: () => this.emitChange()
+    })
+
     this.addChild(
-      {
-        tag: 'select',
-        classNames: 'wok-ui-ext-time-select',
-        attrs: { 'aria-label': '小时' },
-        children: hours.map(h => ({
-          tag: 'option',
-          attrs: { value: String(h) },
-          children: TimePanel.pad(h)
-        })),
-        postHandle: el => {
-          this.hourSelect = el as HTMLSelectElement
-          this.applyValue(this.hourSelect, opts.hour)
-          this.hourSelect.addEventListener('change', () => this.emitChange())
-        }
-      },
+      this.hourSelect,
       { classNames: 'wok-ui-ext-time-separator', children: ':' },
-      {
-        tag: 'select',
-        classNames: 'wok-ui-ext-time-select',
-        attrs: { 'aria-label': '分钟' },
-        children: minutes.map(m => ({
-          tag: 'option',
-          attrs: { value: String(m) },
-          children: TimePanel.pad(m)
-        })),
-        postHandle: el => {
-          this.minuteSelect = el as HTMLSelectElement
-          this.applyValue(this.minuteSelect, opts.minute)
-          this.minuteSelect.addEventListener('change', () => this.emitChange())
-        }
-      }
+      this.minuteSelect
     )
   }
 
   getValue(): { hour: number; minute: number } {
     return {
-      hour: Number(this.hourSelect.value),
-      minute: Number(this.minuteSelect.value)
+      hour: Number(this.hourSelect.getValue()),
+      minute: Number(this.minuteSelect.getValue())
     }
   }
 
   private emitChange(): void {
     const { hour, minute } = this.getValue()
     this.opts.onChange?.(hour, minute)
-  }
-
-  /** 目标值不在选项里（如分钟与 minuteStep 不对齐）时回落到第一项 */
-  private applyValue(select: HTMLSelectElement, value: number): void {
-    select.value = String(value)
-    if (!select.value && select.options.length) {
-      select.selectedIndex = 0
-    }
   }
 
   private static pad(n: number): string {

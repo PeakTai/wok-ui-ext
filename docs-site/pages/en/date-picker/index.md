@@ -24,6 +24,31 @@ new DatePicker({ placeholder: 'Choose a date' })
 ```demo @docs/pages/demos/date-picker/demo1.ts
 ```
 
+The panel header provides two navigation groups: the single arrows switch to the previous / next month, and the double arrows jump to the previous / next year.
+
+<br>
+
+## Sizes
+
+Supports `small` / `default` / `large` sizes. Padding and font size all come from global tokens and are exactly the same as `TextInput` and `Button`:
+
+| Size | Vertical padding | Horizontal padding | Font size |
+|------|------------------|--------------------|-----------|
+| `small` | `--padding-xxs` | `--padding-sm` | `--font-size-xs` |
+| `default` | `--padding-xs` | `--padding-md` | `--font-size-small` |
+| `large` | `--padding-sm` | `--padding-lg` | `--font-size-body` |
+
+`DatePicker`, `DateRangePicker` and `DateTimePicker` all support this parameter.
+
+```ts
+new DatePicker({ size: 'large' })
+```
+
+<br>
+
+```demo @docs/pages/demos/date-picker/demo9.ts
+```
+
 <br>
 
 ## Date Range
@@ -169,6 +194,7 @@ new DateRangePicker({
 |------|------|--------|------|
 | value | `Date` | — | Initial date |
 | placeholder | `string` | `Please select a date` | Placeholder text |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | Size, consistent with `TextInput` / `Button` |
 | required | `boolean \| string` | — | Whether required; a string is a custom error message |
 | min | `Date \| { min: Date; errMsg: string }` | — | Minimum selectable date |
 | max | `Date \| { max: Date; errMsg: string }` | — | Maximum selectable date |
@@ -182,6 +208,7 @@ new DateRangePicker({
 |------|------|--------|------|
 | value | `Date` | — | Initial date and time (including hour/minute) |
 | placeholder | `string` | `Please select a date and time` | Placeholder text |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | Size, consistent with `TextInput` / `Button` |
 | required | `boolean \| string` | — | Whether required; a string is a custom error message |
 | min | `Date \| { min: Date; errMsg: string }` | — | Minimum date-time; the panel disables by day while validation compares the full timestamp |
 | max | `Date \| { max: Date; errMsg: string }` | — | Maximum date-time; the panel disables by day while validation compares the full timestamp |
@@ -197,6 +224,7 @@ new DateRangePicker({
 |------|------|--------|------|
 | value | `[Date, Date]` | — | Initial date range |
 | placeholder | `string` | `Please select a date range` | Placeholder text |
+| size | `'small' \| 'default' \| 'large'` | `'default'` | Size, consistent with `TextInput` / `Button` |
 | required | `boolean \| string` | — | Whether required; a string is a custom error message |
 | min | `Date \| { min: Date; errMsg: string }` | — | Minimum selectable date |
 | max | `Date \| { max: Date; errMsg: string }` | — | Maximum selectable date |

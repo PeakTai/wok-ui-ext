@@ -19,9 +19,31 @@ interface TextOptions {
 }
 
 /**
+ * 文本组件基础类 - 提供运行时更新内容与颜色的能力
+ */
+abstract class TextComponent extends Module {
+  /**
+   * 运行时更新文本内容。
+   * 会销毁旧的内容模块并渲染新的内容，适用于避免重新创建整个文本组件的场景。
+   */
+  setText(text: SubModulesOpt): void {
+    this.empty()
+    this.addChild(...buildSubModules(text))
+  }
+
+  /**
+   * 运行时修改文字颜色，支持任意合法 CSS 颜色值。
+   * @param color 不传则恢复为组件的默认颜色
+   */
+  setColor(color?: string): void {
+    this.el.style.color = color ?? ''
+  }
+}
+
+/**
  * 标题组件基础类 - 使用 heading 元素 (h1-h6)
  */
-abstract class HeadingComponent extends Module {
+abstract class HeadingComponent extends TextComponent {
   constructor(
     tagName: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6',
     className: string,
@@ -47,7 +69,7 @@ abstract class HeadingComponent extends Module {
 /**
  * 内联文本组件基础类 - 使用 span 元素
  */
-abstract class SpanComponent extends Module {
+abstract class SpanComponent extends TextComponent {
   constructor(className: string, opts: string | TextOptions) {
     super(document.createElement('span'))
     const options = typeof opts === 'string' ? { text: opts } : opts
@@ -160,7 +182,7 @@ export class MutedText extends SpanComponent {
  * 禁用文本组件 - span
  * 用于禁用状态的文字显示
  */
-export class DisabledText extends Module {
+export class DisabledText extends TextComponent {
   constructor(opts: string | Omit<TextOptions, 'onClick' | 'color'>) {
     super(document.createElement('span'))
     const options = typeof opts === 'string' ? { text: opts } : opts

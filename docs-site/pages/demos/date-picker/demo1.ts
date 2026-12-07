@@ -15,7 +15,8 @@ export default class Demo1 extends DivModule {
             }
           }),
           this.text
-        ] })
+        ] }),
+      new Spacer('normal')
     )
   }
 }

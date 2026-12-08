@@ -1,5 +1,5 @@
-import { DivModule, SearchInput } from 'wok-ui'
-import { showContextMenu } from '@lib'
+import { DivModule } from 'wok-ui'
+import { showContextMenu, TextInput } from '@lib'
 import { getDocsI18n } from '@docs/i18n'
 import { FontAwesomeIcon } from '../../font-awesome'
 import { ThemeManager } from '../../theme'
@@ -54,7 +54,7 @@ export class PcHeader extends DivModule {
             mousedown: (e: Event) => e.preventDefault(),
             click: () => void openSearchModal(opts.lang)
           },
-          children: new SearchInput({
+          children: new TextInput({
             placeholder: docsI18n.buildMsg('docs-search-placeholder')
           })
         }

@@ -1,8 +1,8 @@
 import MiniSearch from 'minisearch'
-import { createDomModule, type SubModulesOpt } from 'wok-ui'
-import { showModal } from '@lib'
+import { createDomModule } from 'wok-ui'
+import { showModal, TextInput } from '@lib'
 import { getDocsI18n } from '@docs/i18n'
-import { FontAwesomeIcon, type FontAwesomeIconClass } from './font-awesome'
+import { SearchResultList, type SearchResultPage } from './search-result-list'
 
 /**
  * 文档站全文搜索弹窗。
@@ -34,11 +34,6 @@ interface SearchIndexFile {
 interface SearchEngine {
   index: SearchIndexFile
   ms: MiniSearch
-}
-
-interface Hit {
-  path: string
-  terms: string[]
 }
 
 let engineCache: { lang: string; engine: Promise<SearchEngine> } | undefined
@@ -104,57 +99,6 @@ function makeTokenizer(dict: Set<string>, maxLen: number): (text: string) => str
   }
 }
 
-/** 生成命中摘要：取第一个命中词前后各 radius 个字符，超出部分加省略号 */
-function makeSnippet(content: string, terms: string[], radius = 30): string {
-  const lower = content.toLowerCase()
-  let first = -1
-  let firstTerm = ''
-  for (const t of terms) {
-    const i = lower.indexOf(t.toLowerCase())
-    if (i !== -1 && (first === -1 || i < first)) {
-      first = i
-      firstTerm = t
-    }
-  }
-  if (first === -1) return content.slice(0, radius * 2)
-  const start = Math.max(0, first - radius)
-  const end = Math.min(content.length, first + firstTerm.length + radius)
-  return (start > 0 ? '…' : '') + content.slice(start, end) + (end < content.length ? '…' : '')
-}
-
-/** 将文本按命中词切成 [普通文本, <em>命中</em>, ...]，重叠区间合并，大小写不敏感 */
-function highlightParts(text: string, terms: string[]): SubModulesOpt[] {
-  const ranges: Array<[number, number]> = []
-  const lower = text.toLowerCase()
-  for (const t of terms) {
-    const q = t.toLowerCase()
-    if (!q) continue
-    let idx = lower.indexOf(q)
-    while (idx !== -1) {
-      ranges.push([idx, idx + q.length])
-      idx = lower.indexOf(q, idx + q.length)
-    }
-  }
-  if (!ranges.length) return [text]
-  ranges.sort((a, b) => a[0] - b[0])
-  const merged: Array<[number, number]> = [ranges[0]]
-  for (let k = 1; k < ranges.length; k++) {
-    const last = merged[merged.length - 1]
-    const cur = ranges[k]
-    if (cur[0] <= last[1]) last[1] = Math.max(last[1], cur[1])
-    else merged.push(cur)
-  }
-  const parts: SubModulesOpt[] = []
-  let cursor = 0
-  for (const [s, e] of merged) {
-    if (s > cursor) parts.push(text.slice(cursor, s))
-    parts.push({ tag: 'em', classNames: 'docs-search-hit', children: text.slice(s, e) })
-    cursor = e
-  }
-  if (cursor < text.length) parts.push(text.slice(cursor))
-  return parts
-}
-
 /** 打开搜索弹窗 */
 export async function openSearchModal(lang: string): Promise<void> {
   const i18n = getDocsI18n()
@@ -166,94 +110,24 @@ export async function openSearchModal(lang: string): Promise<void> {
     return
   }
 
-  let resultsEl!: HTMLElement
-  let results: Hit[] = []
-  let itemEls: HTMLElement[] = []
-  let activeIndex = -1
+  let resultList: SearchResultList
 
   const go = (path: string) => {
     location.href = path
   }
 
-  const syncActive = () => {
-    itemEls.forEach((el, i) => el.classList.toggle('active', i === activeIndex))
-  }
-
-  const render = (query: string) => {
-    resultsEl.textContent = ''
-    itemEls = []
-    if (!results.length) {
-      resultsEl.appendChild(
-        createDomModule({
-          classNames: 'docs-search-empty',
-          innerText: query
-            ? i18n.buildMsg('docs-search-empty')
-            : i18n.buildMsg('docs-search-empty-hint'),
-        }).el,
-      )
-      return
-    }
-    // 高亮词用首个结果的命中 terms，同一查询下各结果 terms 一致
-    const terms = results[0].terms.length ? results[0].terms : query.split(/\s+/).filter(Boolean)
-    results.forEach((r, i) => {
-      const page = engine.index.pages.find(p => p.path === r.path)
-      if (!page) return
-      const item = createDomModule({
-        classNames: ['docs-search-item', i === activeIndex && 'active'].filter(Boolean) as string[],
-        onClick: () => go(page.path),
-        children: add => {
-          add({
-            tag: 'div',
-            classNames: 'docs-search-item-title',
-            children: add => {
-              if (page.icon) {
-                add(new FontAwesomeIcon({ iconClass: page.icon as FontAwesomeIconClass }), ' ')
-              }
-              add(...highlightParts(page.title, terms))
-            },
-          })
-          add({
-            tag: 'div',
-            classNames: 'docs-search-item-meta',
-            children: add => {
-              if (page.category) {
-                add({ tag: 'span', classNames: 'docs-search-item-cat', innerText: page.category })
-              }
-              add({
-                tag: 'span',
-                classNames: 'docs-search-item-snippet',
-                children: highlightParts(makeSnippet(page.content, terms), terms),
-              })
-            },
-          })
-        },
-      })
-      resultsEl.appendChild(item.el)
-      itemEls.push(item.el)
-    })
-    syncActive()
-  }
-
   const search = (query: string) => {
     const q = query.trim()
     if (!q) {
-      results = []
-      activeIndex = -1
-      render('')
+      resultList.update([], '')
       return
     }
-    results = engine.ms
-      .search(q)
-      .slice(0, 20)
-      .map(h => ({ path: h.id, terms: h.terms }))
-    activeIndex = results.length ? 0 : -1
-    render(q)
-  }
-
-  const move = (step: number) => {
-    if (!results.length) return
-    activeIndex = (activeIndex + step + results.length) % results.length
-    syncActive()
+    const pages: SearchResultPage[] = []
+    for (const hit of engine.ms.search(q).slice(0, 20)) {
+      const page = engine.index.pages.find(p => p.path === hit.id)
+      if (page) pages.push({ ...page, terms: hit.terms })
+    }
+    resultList.update(pages, q)
   }
 
   showModal({
@@ -261,42 +135,32 @@ export async function openSearchModal(lang: string): Promise<void> {
     width: 620,
     body: createDomModule({
       classNames: 'docs-search-panel',
+      events: {
+        keydown: (e: Event) => {
+          const ke = e as KeyboardEvent
+          if (ke.isComposing) return
+          if (ke.key === 'ArrowDown') {
+            ke.preventDefault()
+            resultList.move(1)
+          } else if (ke.key === 'ArrowUp') {
+            ke.preventDefault()
+            resultList.move(-1)
+          } else if (ke.key === 'Enter') {
+            const path = resultList.getActivePath()
+            if (path) go(path)
+          }
+        },
+      },
       children: add => {
-        add({
-          tag: 'input',
-          classNames: 'docs-search-input',
-          attrs: {
+        add(
+          new TextInput({
             placeholder: i18n.buildMsg('docs-search-modal-placeholder'),
-            autocomplete: 'off',
-          },
-          events: {
-            input: e => search((e.target as HTMLInputElement).value),
-            keydown: (e: KeyboardEvent) => {
-              if (e.isComposing) return
-              if (e.key === 'ArrowDown') {
-                e.preventDefault()
-                move(1)
-              } else if (e.key === 'ArrowUp') {
-                e.preventDefault()
-                move(-1)
-              } else if (e.key === 'Enter') {
-                const cur = results[activeIndex]
-                if (cur) go(cur.path)
-              }
-            },
-          },
-          postHandle: el => {
-            // Modal 入场动画完成后聚焦输入框
-            setTimeout(() => (el as HTMLInputElement).focus(), 120)
-          },
-        })
-        add({
-          tag: 'div',
-          classNames: 'docs-search-results',
-          postHandle: el => {
-            resultsEl = el as HTMLElement
-          },
-        })
+            autofocus: true,
+            onChange: value => search(value),
+          }),
+        )
+        resultList = new SearchResultList(go)
+        add(resultList)
         add({
           tag: 'div',
           classNames: 'docs-search-hint',

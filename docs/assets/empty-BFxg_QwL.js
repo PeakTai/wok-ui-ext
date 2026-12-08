@@ -1,1 +1,0 @@
-import{H as e,M as t,V as n}from"./markdown-CYQ_bpUj.js";var r=class extends e{constructor(e){super(`wok-ui-ext-empty-state`),e.noBorder&&this.el.classList.add(`no-border`),this.addChild(new t,30,{tag:`p`,className:`desc`,innerText:e.text||n().buildMsg(`empty-text`)})}};export{r as t};

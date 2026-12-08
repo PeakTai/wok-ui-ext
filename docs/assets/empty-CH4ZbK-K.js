@@ -1,0 +1,1 @@
+import{F as e,G as t,W as n}from"./markdown-KSnMq82J.js";var r=class extends t{constructor(t){super(`wok-ui-ext-empty-state`),t.noBorder&&this.el.classList.add(`no-border`),this.addChild(new e,30,{tag:`p`,className:`desc`,innerText:t.text||n().buildMsg(`empty-text`)})}};export{r as t};

@@ -1,0 +1,1 @@
+import{Q as e,l as t,u as n}from"./markdown-KSnMq82J.js";var r=class extends e{constructor(e){super({...e,size:n(e.size)}),t(this.input,e.size)}setValue(e){this.input.value=e==null?``:`${e}`,this.input.dispatchEvent(new Event(`input`))}};export{r as t};

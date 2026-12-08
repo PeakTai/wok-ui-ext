@@ -1,1 +1,0 @@
-import{H as e}from"./markdown-CYQ_bpUj.js";import{t}from"./empty-BFxg_QwL.js";var n=class extends e{constructor(){super(),this.addChild(new t({text:`No data found`}))}},r=class extends e{constructor(){super(),this.addChild(new t({text:`Empty`,noBorder:!0}))}};export{n,r as t};

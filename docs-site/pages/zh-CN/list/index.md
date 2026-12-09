@@ -45,6 +45,25 @@ new List({
 
 <br>
 
+## 贴边模式
+
+设置 `flush: true` 让列表项贴边展示，移除左右内边距，使文字与分隔线对齐。通常与 `bordered: false` 搭配，适用于嵌入在已自带内边距容器中的场景。
+
+```ts
+new List({
+  items: ['Item 1', 'Item 2', 'Item 3'],
+  bordered: false,
+  flush: true
+})
+```
+
+<br>
+
+```demo @docs/pages/demos/list/demo4.ts
+```
+
+<br>
+
 ## 空状态
 
 列表项为空时显示空状态文案，可通过 `emptyText` 自定义。
@@ -70,4 +89,5 @@ new List({
 | items | `SubModulesOpt[]` | — | 列表项 |
 | emptyText | `string` | — | 空状态文案 |
 | bordered | `boolean` | `true` | 是否带边框 |
+| flush | `boolean` | `false` | 贴边模式，移除左右内边距，文字与分隔线对齐，常用于嵌入场景 |
 | size | `'default' \| 'small' \| 'large'` | `default` | 尺寸 |

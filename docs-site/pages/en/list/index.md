@@ -45,6 +45,25 @@ new List({
 
 <br>
 
+## Flush Mode
+
+Set `flush: true` to render list items flush to the edges, removing the horizontal padding so text aligns with the dividers. It is usually used together with `bordered: false`, suitable for embedding in containers that already provide padding.
+
+```ts
+new List({
+  items: ['Item 1', 'Item 2', 'Item 3'],
+  bordered: false,
+  flush: true
+})
+```
+
+<br>
+
+```demo @docs/pages/demos/list/demo4.ts
+```
+
+<br>
+
 ## Empty State
 
 An empty state text is shown when the list items are empty, customizable via `emptyText`.
@@ -70,4 +89,5 @@ new List({
 | items | `SubModulesOpt[]` | — | List items |
 | emptyText | `string` | — | Empty state text |
 | bordered | `boolean` | `true` | Whether to show borders |
+| flush | `boolean` | `false` | Flush mode, removes horizontal padding so text aligns with dividers, for embedded scenarios |
 | size | `'default' \| 'small' \| 'large'` | `default` | Size |

@@ -22,6 +22,8 @@ export interface CollapseOptions {
   collapsible?: boolean
   /** 无边框模式 */
   ghost?: boolean
+  /** 贴边模式：移除左右内边距，文字与分隔线对齐，常用于嵌入场景 */
+  flush?: boolean
   /** 展开/折叠回调（参数为当前展开的面板列表） */
   onChange?: (activePanels: Panel[]) => void
 }
@@ -193,6 +195,9 @@ export class Collapse extends DivModule {
     super('wok-ui-ext-collapse')
     if (opts.ghost) {
       this.el.classList.add('ghost')
+    }
+    if (opts.flush) {
+      this.el.classList.add('flush')
     }
     this.activePanels = new Set<Panel>()
     this.panels = []

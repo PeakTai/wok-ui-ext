@@ -9,6 +9,8 @@ export interface ListOptions {
   emptyText?: string
   /** 是否带边框，默认为 true，传 false 关闭边框 */
   bordered?: boolean
+  /** 贴边模式：移除左右内边距，文字与分隔线对齐，常用于嵌入场景 */
+  flush?: boolean
   /** 尺寸 */
   size?: 'default' | 'small' | 'large'
 }
@@ -37,6 +39,9 @@ export class List extends DivModule {
     // 默认带边框，传 bordered: false 关闭边框
     if (opts.bordered !== false) {
       this.el.classList.add('bordered')
+    }
+    if (opts.flush) {
+      this.el.classList.add('flush')
     }
     if (opts.size && opts.size !== 'default') {
       this.el.classList.add(opts.size)

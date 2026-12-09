@@ -94,6 +94,27 @@ new Collapse({
 
 <br>
 
+## Flush Mode
+
+Set `flush: true` to render headers and bodies flush to the edges, removing the horizontal padding so titles and content align with the dividers. It is usually used together with `ghost: true`, suitable for embedding in containers that already provide padding.
+
+```ts
+new Collapse({
+  ghost: true,
+  flush: true,
+  items: [
+    { title: 'Panel 1', content: 'Content 1', defaultOpen: true }
+  ]
+})
+```
+
+<br>
+
+```demo @docs/pages/demos/collapse/demo6.ts
+```
+
+<br>
+
 ## Disabled Panel
 
 Panels support the `disabled` property; disabled panels cannot be expanded by clicking.
@@ -124,6 +145,7 @@ new Collapse({
 | accordion | `boolean` | `false` | Whether to use accordion mode (only one expanded) |
 | collapsible | `boolean` | `false` | In accordion mode, clicking an expanded panel closes it |
 | ghost | `boolean` | `false` | Borderless mode |
+| flush | `boolean` | `false` | Flush mode, removes horizontal padding so text aligns with dividers, for embedded scenarios |
 | onChange | `(activePanels: Panel[]) => void` | — | Expand/collapse callback, receives the currently expanded panels |
 
 ### PanelOptions

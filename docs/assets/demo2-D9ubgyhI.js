@@ -1,0 +1,1 @@
+import{G as e}from"./markdown-uzGv4cZc.js";import{t}from"./empty-B8dOgXen.js";var n=class extends e{constructor(){super(),this.addChild(new t({text:`No data found`}))}},r=class extends e{constructor(){super(),this.addChild(new t({text:`Empty`,noBorder:!0}))}};export{n,r as t};

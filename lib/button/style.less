@@ -16,9 +16,27 @@
   transition: all var(--transition-speed);
   justify-content: center;
 
-  i {
-    color: var(--color-primary);
-    font-size: var(--font-size-body);
+  // 图标容器：icon 支持 svg、字体图标、图片三种形式，统一包一层后
+  // 共用同一套尺寸规则；不单独设字号，继承按钮字号，
+  // 保证 small / default / large 三档下图标与文字比例一致
+  .wok-ui-ext-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+
+    & > img {
+      display: block;
+      width: 1em;
+      height: 1em;
+      object-fit: contain;
+    }
+  }
+
+  // 除默认按钮外，字体图标与按钮文字同色
+  &:not(.wok-ui-ext-default) .wok-ui-ext-btn-icon > i {
+    color: inherit;
   }
 
   &:hover {
@@ -32,50 +50,30 @@
     background: linear-gradient(145deg, var(--color-primary), var(--color-primary-dark));
     border-color: var(--color-primary);
     color: var(--text-inverse);
-
-    i {
-      color: var(--text-inverse);
-    }
   }
 
   &.wok-ui-ext-secondary {
     background: var(--bg-hover);
     border-color: var(--border-medium);
     color: var(--text-secondary);
-
-    i {
-      color: var(--text-secondary);
-    }
   }
 
   &.wok-ui-ext-success {
     background: var(--color-success-light);
     border-color: var(--color-success);
     color: var(--color-success);
-
-    i {
-      color: var(--color-success);
-    }
   }
 
   &.wok-ui-ext-warning {
     background: var(--color-warning-light);
     border-color: var(--color-warning);
     color: var(--color-warning);
-
-    i {
-      color: var(--color-warning);
-    }
   }
 
   &.wok-ui-ext-danger {
     background: var(--color-danger-light);
     border-color: var(--color-danger);
     color: var(--color-danger);
-
-    i {
-      color: var(--color-danger);
-    }
 
     &:hover {
       background: var(--color-danger-light);
@@ -93,20 +91,12 @@
     color: var(--color-primary);
     box-shadow: none;
 
-    i {
-      color: var(--color-primary);
-    }
-
     &:hover {
       background: var(--color-primary-light);
       border-color: var(--color-primary);
       color: var(--color-primary-dark);
       transform: none;
       box-shadow: none;
-
-      i {
-        color: var(--color-primary-dark);
-      }
     }
   }
 
@@ -116,31 +106,25 @@
     color: var(--text-primary);
     box-shadow: none;
 
-    i {
-      color: var(--text-primary);
-    }
-
     &:hover {
       background: var(--bg-hover);
       border-color: var(--color-primary);
       color: var(--color-primary);
       transform: none;
       box-shadow: none;
-
-      i {
-        color: var(--color-primary);
-      }
     }
   }
 
   &.wok-ui-ext-small {
     padding: var(--padding-xxs) var(--padding-sm);
     font-size: var(--font-size-xs);
+    gap: var(--gap-xxs);
   }
 
   &.wok-ui-ext-large {
     padding: var(--padding-sm) var(--padding-lg);
     font-size: var(--font-size-body);
+    gap: var(--gap-sm);
   }
 
   &.wok-ui-ext-icon-only {
@@ -204,20 +188,12 @@
       background: transparent;
       border-color: var(--border-dark);
       color: var(--color-primary);
-
-      i {
-        color: var(--color-primary);
-      }
     }
 
     &.wok-ui-ext-ghost:hover {
       background: transparent;
       border-color: transparent;
       color: var(--text-primary);
-
-      i {
-        color: var(--text-primary);
-      }
     }
   }
 

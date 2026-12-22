@@ -1,9 +1,15 @@
-import { Module } from 'wok-ui'
+import { createDomModule, Module } from 'wok-ui'
 import { IconInput, resolveIcon } from '../icons'
 import './style.less'
 
-/** 按钮的公共参数（不含 icon / text） */
-type ButtonBaseOpts = {
+/**
+ * 按钮参数。
+ * icon 与 text 至少需要传一个：
+ * - 只传 icon：纯图标按钮
+ * - 只传 text：文本按钮
+ * - 都传：图标 + 文本按钮
+ */
+export type ButtonOpts = {
   size?: 'small' | 'default' | 'large'
   type?: 'primary' | 'success' | 'warning' | 'danger' | 'default' | 'secondary' | 'dashed' | 'ghost'
   ariaLabel?: string
@@ -13,17 +19,7 @@ type ButtonBaseOpts = {
   formType?: 'submit' | 'reset'
   onClick?: (evt: MouseEvent) => void
   block?: boolean
-}
-
-/**
- * 按钮参数。
- * icon 与 text 至少需要传一个：
- * - 只传 icon：纯图标按钮
- * - 只传 text：文本按钮
- * - 都传：图标 + 文本按钮
- */
-export type ButtonOpts = ButtonBaseOpts &
-  ({ icon: IconInput; text?: string } | { icon?: IconInput; text: string })
+} & ({ icon: IconInput; text?: string } | { icon?: IconInput; text: string })
 
 /**
  * 按钮
@@ -69,7 +65,14 @@ export class Button extends Module {
       this.el.classList.add(...opts.classNames)
     }
     if (opts.icon) {
-      this.addChild(resolveIcon(opts.icon))
+      // 图标可能是 svg、字体图标或图片，统一包一层容器，共用同一套尺寸与颜色规则
+      this.addChild(
+        createDomModule({
+          tag: 'span',
+          classNames: 'wok-ui-ext-btn-icon',
+          children: [resolveIcon(opts.icon)]
+        })
+      )
     }
     if (opts.text) {
       this.addChild(opts.text)

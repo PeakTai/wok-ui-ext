@@ -1,7 +1,7 @@
 import { FormInput, getI18n, ValidateResult } from 'wok-ui'
 import { CalendarPanel } from './calendar-panel'
 import { DatePickerLayer } from './layer'
-import { formatDate, compareDate, addMonths, combineDateConstraints, datePickerSizeClass } from './date-utils'
+import { formatDate, compareDate, addMonths, combineDateConstraints, datePickerSizeClass, DATE_PICKER_TRIGGER_CLASSES, buildDatePickerTrigger } from './date-utils'
 
 export type DateRange = [Date, Date]
 
@@ -11,7 +11,6 @@ export class DateRangePicker extends FormInput {
   private picking = false
   private hoveredDate?: Date
   private popup?: DatePickerLayer
-  private textEl?: HTMLElement
   private triggerEl!: HTMLElement
 
   constructor(
@@ -33,31 +32,43 @@ export class DateRangePicker extends FormInput {
     super('wok-ui-ext-date-range-picker')
     this.el.classList.add('wok-ui-ext-date-picker')
     this.value = opts.value
-    this.addChild({
-      classNames: [
-        'wok-ui-ext-date-picker-trigger',
-        datePickerSizeClass(this.opts.size),
-        this.opts.disabled ? 'disabled' : ''
-      ],
-      children: {
-        tag: 'span',
-        classNames: 'wok-ui-ext-date-picker-text',
-        innerText: this.rangeText(),
-        postHandle: el => {
-          this.textEl = el
+    this.render()
+  }
+
+  /**
+   * 清空后重新构建内容
+   */
+  private render(): void {
+    this.empty()
+    this.addChild(
+      buildDatePickerTrigger({
+        classes: [...DATE_PICKER_TRIGGER_CLASSES, datePickerSizeClass(this.opts.size)],
+        text: this.rangeText(),
+        hasValue: !!this.value,
+        disabled: !!this.opts.disabled,
+        onClick: () => {
+          if (this.opts.disabled) return
+          this.togglePopup()
+        },
+        onClear: () => this.clear(),
+        onTrigger: el => {
+          this.triggerEl = el
         }
-      },
-      onClick: () => {
-        if (this.opts.disabled) return
-        this.togglePopup()
-      },
-      postHandle: el => {
-        this.triggerEl = el
-        if (!this.value) {
-          el.classList.add('placeholder')
-        }
-      }
-    })
+      })
+    )
+  }
+
+  /**
+   * 清空已选范围：关闭弹层、重置选择状态、刷新显示、触发校验与 onChange
+   */
+  private clear(): void {
+    this.value = undefined
+    this.picking = false
+    this.hoveredDate = undefined
+    this.popup?.destroy()
+    this.render()
+    this.validate()
+    this.opts.onChange?.(undefined)
   }
 
   private rangeText(): string {
@@ -69,17 +80,6 @@ export class DateRangePicker extends FormInput {
       return `${formatDate(start)} ~ 结束日期`
     }
     return `${formatDate(start)} ~ ${formatDate(end)}`
-  }
-
-  private updateText(): void {
-    if (this.textEl) {
-      this.textEl.innerText = this.rangeText()
-      if (this.value) {
-        this.triggerEl.classList.remove('placeholder')
-      } else {
-        this.triggerEl.classList.add('placeholder')
-      }
-    }
   }
 
   private togglePopup(): void {
@@ -128,7 +128,7 @@ export class DateRangePicker extends FormInput {
         if (this.picking) {
           this.picking = false
           this.value = valueOnOpen
-          this.updateText()
+          this.render()
         }
       }
     })
@@ -144,7 +144,7 @@ export class DateRangePicker extends FormInput {
       this.value = [date, date]
       this.picking = true
       this.hoveredDate = date
-      this.updateText()
+      this.render()
       this.popup?.refresh()
       this.popup?.setHoveredDate(date)
       return
@@ -155,7 +155,7 @@ export class DateRangePicker extends FormInput {
     this.picking = false
     this.hoveredDate = undefined
     this.popup?.destroy()
-    this.updateText()
+    this.render()
     this.validate()
     this.opts.onChange?.(this.value)
   }
@@ -212,6 +212,33 @@ export class DateRangePicker extends FormInput {
       this.showInvalidFeedback(validateRes.msg)
     }
     return validateRes.valid
+  }
+
+  /**
+   * 获取当前选中的日期范围，未选择时为 undefined
+   */
+  getValue(): DateRange | undefined {
+    return this.value
+  }
+
+  /**
+   * 设置选中的日期范围（不会重新创建组件），并触发校验与 onChange；传 undefined 清空
+   */
+  setValue(range?: DateRange): void {
+    this.value = range
+    this.picking = false
+    this.hoveredDate = undefined
+    this.popup?.destroy()
+    this.render()
+    this.validate()
+    this.opts.onChange?.(this.value)
+  }
+
+  /**
+   * 让选择器获得焦点
+   */
+  focus(): void {
+    this.triggerEl?.focus()
   }
 
   override destroy(): void {

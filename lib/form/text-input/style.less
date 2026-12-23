@@ -45,21 +45,23 @@
 }
 
 // 校验反馈文字：统一使用小号字与危险色（脱离 Form 单独使用时也生效）
-.wok-ui-ext-form-input {
-  > .invalid-feedback {
-    // 左侧缩进与控件内文字的起始位置对齐
-    padding-left: var(--padding-md);
-    font-size: var(--font-size-xs);
-    line-height: var(--line-height-sm);
-    color: var(--color-danger);
-  }
+// 通过控件后置兄弟选择器命中，任何使用 .wok-ui-ext-form-control 的组件都自动获得样式
+.wok-ui-ext-form-control ~ .invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control ~ .invalid-feedback {
+  // 左侧缩进与控件内文字的起始位置对齐
+  padding-left: var(--padding-md);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-sm);
+  color: var(--color-danger);
+}
 
-  // 跟随控件尺寸档位的横向内边距
-  &:has(> .wok-ui-ext-form-control.wok-ui-ext-small) > .invalid-feedback {
-    padding-left: var(--padding-sm);
-  }
+// 跟随控件尺寸档位的横向内边距
+.wok-ui-ext-form-control.wok-ui-ext-small ~ .invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control.wok-ui-ext-small ~ .invalid-feedback {
+  padding-left: var(--padding-sm);
+}
 
-  &:has(> .wok-ui-ext-form-control.wok-ui-ext-large) > .invalid-feedback {
-    padding-left: var(--padding-lg);
-  }
+.wok-ui-ext-form-control.wok-ui-ext-large ~ .invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control.wok-ui-ext-large ~ .invalid-feedback {
+  padding-left: var(--padding-lg);
 }

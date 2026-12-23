@@ -1,5 +1,6 @@
-import { getI18n } from 'wok-ui'
+import { ConvertibleModule, getI18n, SubModulesOpt } from 'wok-ui'
 import type { FormControlSize } from '../form/text-input'
+import { IconTimes } from '../icons'
 
 /**
  * 日期选择器触发器的尺寸 class，尺寸档位与 TextInput / Button 一致
@@ -7,6 +8,15 @@ import type { FormControlSize } from '../form/text-input'
 export function datePickerSizeClass(size?: FormControlSize): string {
   return size && size !== 'default' ? `wok-ui-ext-date-picker-trigger--${size}` : ''
 }
+
+/**
+ * 日期选择器触发器的基础类名：
+ * 复用表单控件外观基类，使校验反馈样式（.wok-ui-ext-form-control ~ .invalid-feedback）自动生效
+ */
+export const DATE_PICKER_TRIGGER_CLASSES = [
+  'wok-ui-ext-form-control',
+  'wok-ui-ext-date-picker-trigger'
+]
 
 /**
  * 归一化为当月 1 日 00:00
@@ -220,3 +230,46 @@ export const MONTH_NAMES = [
   '1月', '2月', '3月', '4月', '5月', '6月',
   '7月', '8月', '9月', '10月', '11月', '12月'
 ]
+
+/**
+ * 构建日期类组件共用的触发器：左侧文本 + 右侧清除按钮
+ * （清除按钮仅在 hasValue 且未禁用时渲染）
+ */
+export function buildDatePickerTrigger(opts: {
+  classes: string[]
+  text: string
+  hasValue: boolean
+  disabled: boolean
+  onClick: () => void
+  onClear: () => void
+  onTrigger?: (el: HTMLElement) => void
+}): SubModulesOpt {
+  const children: ConvertibleModule[] = [
+    {
+      tag: 'span',
+      classNames: 'wok-ui-ext-date-picker-text',
+      innerText: opts.text
+    }
+  ]
+  if (opts.hasValue && !opts.disabled) {
+    children.push({
+      tag: 'span',
+      classNames: 'wok-ui-ext-date-picker-clear',
+      children: new IconTimes(),
+      onClick: (e: MouseEvent) => {
+        e.stopPropagation()
+        opts.onClear()
+      }
+    })
+  }
+  return {
+    classNames: [
+      ...opts.classes,
+      opts.disabled ? 'disabled' : '',
+      opts.hasValue ? '' : 'placeholder'
+    ],
+    children,
+    onClick: opts.onClick,
+    postHandle: el => opts.onTrigger?.(el)
+  }
+}

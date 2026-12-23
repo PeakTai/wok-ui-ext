@@ -6,49 +6,90 @@ import {
   TextInput,
   SpacerRelaxed,
   showModal,
-  Button
+  Button,
+  Switch
 } from 'wok-ui-ext'
 
 export default class Demo1 extends DivModule {
-  constructor() {
-    // Form data
-    const formData = {
-      name: '',
-      gender: 'prefer-not-to-say',
-      department: '',
-      email: ''
-    }
+  private labelSize: 'default' | 'small' = 'default'
+  private labelPosition: 'top' | 'left' = 'left'
+  private labelAlign: 'left' | 'right' = 'right'
+  private formData = {
+    name: '',
+    gender: 'prefer-not-to-say',
+    department: '',
+    email: ''
+  }
 
+  constructor() {
     super()
+    this.render()
+  }
+
+  private render(): void {
+    this.empty()
     this.addChild(
+      new HBox({
+        gap: 24,
+        children: [
+          new Switch({
+            label: 'Small label',
+            checked: this.labelSize === 'small',
+            onChange: checked => {
+              this.labelSize = checked ? 'small' : 'default'
+              this.render()
+            }
+          }),
+          new Switch({
+            label: 'Label on top',
+            checked: this.labelPosition === 'top',
+            onChange: checked => {
+              this.labelPosition = checked ? 'top' : 'left'
+              this.render()
+            }
+          }),
+          new Switch({
+            label: 'Label align left',
+            checked: this.labelAlign === 'left',
+            onChange: checked => {
+              this.labelAlign = checked ? 'left' : 'right'
+              this.render()
+            }
+          })
+        ]
+      }),
+      new SpacerRelaxed(),
       new Form({
         labelWidth: 110,
         labelBold: true,
+        labelSize: this.labelSize,
+        labelPosition: this.labelPosition,
+        labelAlign: this.labelAlign,
         children: [
           new FormItem({
             label: 'Name',
             required: true,
             input: new TextInput({
-              value: formData.name,
+              value: this.formData.name,
               placeholder: 'Enter your name',
               required: true,
               minLength: 2,
               maxLength: 16,
-              onChange: val => (formData.name = val)
+              onChange: val => (this.formData.name = val)
             })
           }),
           new SpacerRelaxed(),
           new FormItem({
             label: 'Gender',
             input: new RadioGroup({
-              value: formData.gender,
+              value: this.formData.gender,
               inline: true,
               options: [
                 { label: 'Male', value: 'male' },
                 { label: 'Female', value: 'female' },
                 { label: 'Prefer not to say', value: 'prefer-not-to-say' }
               ],
-              onChange: val => (formData.gender = val)
+              onChange: val => (this.formData.gender = val)
             })
           }),
           new SpacerRelaxed(),
@@ -56,7 +97,7 @@ export default class Demo1 extends DivModule {
             label: 'Department',
             required: true,
             input: new Select({
-              value: formData.department,
+              value: this.formData.department,
               required: 'Please select a department',
               options: [
                 { label: 'Select a department', value: '' },
@@ -65,7 +106,7 @@ export default class Demo1 extends DivModule {
                 { label: 'QA', value: 'qa' },
                 { label: 'Product', value: 'product' }
               ],
-              onChange: val => (formData.department = val)
+              onChange: val => (this.formData.department = val)
             })
           }),
           new SpacerRelaxed(),
@@ -73,7 +114,7 @@ export default class Demo1 extends DivModule {
             label: 'Email',
             required: true,
             input: new TextInput({
-              value: formData.email,
+              value: this.formData.email,
               placeholder: 'Enter your email',
               required: 'Please enter your email',
               validator: val => {
@@ -82,7 +123,7 @@ export default class Demo1 extends DivModule {
                 }
                 return { valid: true }
               },
-              onChange: val => (formData.email = val)
+              onChange: val => (this.formData.email = val)
             })
           }),
           new SpacerRelaxed(),
@@ -108,7 +149,7 @@ export default class Demo1 extends DivModule {
                 maxHeight: '360px',
                 overflow: 'auto'
               },
-              innerText: JSON.stringify(formData, null, 2)
+              innerText: JSON.stringify(this.formData, null, 2)
             },
             buttons: { confirm: true },
             onConfirm: () => modal.close()

@@ -1,7 +1,7 @@
 .wok-ui-ext-form-item {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--gap-lg);
 
   &>.wok-ui-ext-form-label {
     width: var(--form-label-width, 120px);
@@ -24,20 +24,61 @@
   }
 }
 
+// 表单整体设置 labelPosition: top 时，标题在上、占满一行（局部 left 的项除外）
 form.wok-ui-ext-form-label-top {
-  .wok-ui-ext-form-item {
+  .wok-ui-ext-form-item:not(.wok-ui-ext-form-item-label-left) {
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: var(--gap-xs);
 
     &>.wok-ui-ext-form-label {
+      width: 100%;
       text-align: left;
     }
+  }
+}
+
+// FormItem 局部 labelPosition：覆盖表单的统一设置
+// 局部 top：标题单独占一行
+.wok-ui-ext-form-item-label-top {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--gap-xs);
+
+  &>.wok-ui-ext-form-label {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+// 局部 left：标题在左、与控件同行，宽度跟随表单 labelWidth（未设置时为默认宽度）或 FormItem 自己的 labelWidth
+.wok-ui-ext-form-item-label-left {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--gap-lg);
+
+  &>.wok-ui-ext-form-label {
+    width: var(--form-label-width, 120px);
+    text-align: right;
   }
 }
 
 form.wok-ui-ext-form-label-bold {
   .wok-ui-ext-form-item>.wok-ui-ext-form-label {
     font-weight: var(--font-weight-semibold);
+  }
+}
+
+// ── 标题字号 ──
+form.wok-ui-ext-form-label-size-small {
+  .wok-ui-ext-form-item>.wok-ui-ext-form-label {
+    font-size: var(--font-size-xs);
+  }
+}
+
+// ── 标题水平对齐（仅 left 布局生效，局部 left 的项也跟随） ──
+form.wok-ui-ext-form-label-align-left {
+  .wok-ui-ext-form-item>.wok-ui-ext-form-label {
+    text-align: left;
   }
 }

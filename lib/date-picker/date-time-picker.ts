@@ -6,9 +6,11 @@ import {
   combineDateConstraints,
   compareDate,
   datePickerSizeClass,
+  DATE_PICKER_TRIGGER_CLASSES,
   formatDateTime,
   setTime,
-  startOfDay
+  startOfDay,
+  buildDatePickerTrigger
 } from './date-utils'
 
 /**
@@ -63,24 +65,33 @@ export class DateTimePicker extends FormInput {
   }
 
   private buildContent(): void {
-    this.addChild({
-      classNames: [
-        'wok-ui-ext-date-picker-trigger',
-        datePickerSizeClass(this.opts.size),
-        this.opts.disabled ? 'disabled' : ''
-      ],
-      children: this.value ? formatDateTime(this.value) : (this.opts.placeholder ?? '请选择日期时间'),
-      onClick: () => {
-        if (this.opts.disabled) return
-        this.togglePopup()
-      },
-      postHandle: el => {
-        this.triggerEl = el
-        if (!this.value) {
-          el.classList.add('placeholder')
+    this.addChild(
+      buildDatePickerTrigger({
+        classes: [...DATE_PICKER_TRIGGER_CLASSES, datePickerSizeClass(this.opts.size)],
+        text: this.value ? formatDateTime(this.value) : (this.opts.placeholder ?? '请选择日期时间'),
+        hasValue: !!this.value,
+        disabled: !!this.opts.disabled,
+        onClick: () => {
+          if (this.opts.disabled) return
+          this.togglePopup()
+        },
+        onClear: () => this.clear(),
+        onTrigger: el => {
+          this.triggerEl = el
         }
-      }
-    })
+      })
+    )
+  }
+
+  /**
+   * 清空已选值：关闭弹层、刷新显示、触发校验与 onChange
+   */
+  private clear(): void {
+    this.value = undefined
+    this.popup?.destroy()
+    this.render()
+    this.validate()
+    this.opts.onChange?.(undefined)
   }
 
   private togglePopup(): void {
@@ -245,6 +256,31 @@ export class DateTimePicker extends FormInput {
       this.showInvalidFeedback(validateRes.msg)
     }
     return validateRes.valid
+  }
+
+  /**
+   * 获取当前选中的日期时间，未选择时为 undefined
+   */
+  getValue(): Date | undefined {
+    return this.value
+  }
+
+  /**
+   * 设置选中的日期时间（不会重新创建组件），并触发校验与 onChange；传 undefined 清空
+   */
+  setValue(date?: Date): void {
+    this.value = date
+    this.popup?.destroy()
+    this.render()
+    this.validate()
+    this.opts.onChange?.(this.value)
+  }
+
+  /**
+   * 让选择器获得焦点
+   */
+  focus(): void {
+    this.triggerEl?.focus()
   }
 
   override destroy(): void {

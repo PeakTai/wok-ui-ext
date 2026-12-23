@@ -23,6 +23,8 @@ The extended `Form` adds configuration options related to input labels on top of
 | `labelWidth` | `string \| number` | `120px` | Width of the input label |
 | `labelPosition` | `'top' \| 'left'` | `'left'` | Whether the label is on top or on the left |
 | `labelBold` | `boolean` | `false` | Whether the label is bold |
+| `labelSize` | `'default' \| 'small'` | `'default'` | Label font size, `small` uses a smaller font (useful for compact embedded editors) |
+| `labelAlign` | `'left' \| 'right'` | `'right'` | Horizontal alignment of the label, only takes effect with `labelPosition: 'left'` (`top` layout is always left-aligned); use `left` for long i18n labels |
 
 The remaining options (`children`, `onSubmit`, `autocomplete`, `feedbackMode`, etc.) are exactly the same as the wok-ui `Form`. For details, please refer to the wok-ui form documentation.
 
@@ -33,8 +35,9 @@ The remaining options (`children`, `onSubmit`, `autocomplete`, `feedbackMode`, e
 | Parameter | Type | Default | Description |
 |------|------|--------|------|
 | `label` | `ConvertibleModule` | — | Label content |
-| `labelWidth` | `number` | — | Label width (px); inherits the `Form`'s `labelWidth` when not set |
+| `labelWidth` | `number \| string` | — | Label width (px or CSS length); inherits the `Form`'s `labelWidth` when not set |
 | `required` | `boolean` | `false` | Whether required; when `true`, a red asterisk is shown before the label |
+| `labelPosition` | `'top' \| 'left'` | — | Label position; inherits the `Form`'s `labelPosition` when not set, and can override locally (e.g. put a single item's label inline with its control in a top-labeled form) |
 | `input` | `SubModulesOpt` | — | Content input module; usually a wok-ui form input component |
 
 > Note: `FormItem` is only a container. The input control inside it is still recursively recognized by the `Form` and participates in the overall validation, with no extra handling needed.
@@ -57,6 +60,7 @@ const formData = {
 new Form({
   labelWidth: 110,
   labelBold: true,
+  labelSize: 'small',
   children: [
     new FormItem({
       label: 'Name',
@@ -194,6 +198,18 @@ showFormModal({
           { label: 'Product', value: 'product' }
         ],
         onChange: val => (formData.department = val)
+      })
+    }),
+    new SpacerRelaxed(),
+    // Override the form's default labelPosition (top inside showFormModal) to show the label inline with the switch
+    // and narrow the label width with labelWidth so the label sits further left and the control follows right after it
+    new FormItem({
+      label: 'Active',
+      labelPosition: 'left',
+      labelWidth: 60,
+      input: new Switch({
+        checked: formData.active,
+        onChange: checked => (formData.active = checked)
       })
     })
   ],

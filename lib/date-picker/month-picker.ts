@@ -1,7 +1,7 @@
 import { FormInput, getI18n, ValidateResult } from 'wok-ui'
 import { DatePickerLayer } from './layer'
 import { MonthPanel } from './month-panel'
-import { compareYearMonth, datePickerSizeClass, formatYearMonth, startOfMonth } from './date-utils'
+import { compareYearMonth, datePickerSizeClass, DATE_PICKER_TRIGGER_CLASSES, formatYearMonth, startOfMonth, buildDatePickerTrigger } from './date-utils'
 
 /**
  * 月份选择器。值为选中月份的 1 日（本地时间），未选择时为 undefined。
@@ -45,28 +45,26 @@ export class MonthPicker extends FormInput {
   }
 
   private buildContent(): void {
-    this.addChild({
-      classNames: [
-        'wok-ui-ext-date-picker-trigger',
-        datePickerSizeClass(this.opts.size),
-        this.opts.disabled ? 'disabled' : ''
-      ],
-      children: this.value ? formatYearMonth(this.value) : (this.opts.placeholder ?? '请选择月份'),
-      onClick: () => {
-        if (this.opts.disabled) return
-        this.togglePopup()
-      },
-      postHandle: el => {
-        this.triggerEl = el
-        el.setAttribute('role', 'combobox')
-        el.setAttribute('aria-haspopup', 'dialog')
-        el.setAttribute('aria-expanded', 'false')
-        el.tabIndex = 0
-        if (!this.value) {
-          el.classList.add('placeholder')
+    this.addChild(
+      buildDatePickerTrigger({
+        classes: [...DATE_PICKER_TRIGGER_CLASSES, datePickerSizeClass(this.opts.size)],
+        text: this.value ? formatYearMonth(this.value) : (this.opts.placeholder ?? '请选择月份'),
+        hasValue: !!this.value,
+        disabled: !!this.opts.disabled,
+        onClick: () => {
+          if (this.opts.disabled) return
+          this.togglePopup()
+        },
+        onClear: () => this.setValue(undefined),
+        onTrigger: el => {
+          this.triggerEl = el
+          el.setAttribute('role', 'combobox')
+          el.setAttribute('aria-haspopup', 'dialog')
+          el.setAttribute('aria-expanded', 'false')
+          el.tabIndex = 0
         }
-      }
-    })
+      })
+    )
   }
 
   private togglePopup(): void {

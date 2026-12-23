@@ -8,7 +8,7 @@ description: Date picker component for selecting a date or a date range.
 
 # Date Picker
 
-DatePicker is used to select a single date, and DateRangePicker is used to select a date range.
+DatePicker is used to select a single date, and DateRangePicker is used to select a date range. When a value is selected, a clear button appears on the right of the trigger to reset it to empty.
 
 ## Basic Usage
 
@@ -185,6 +185,16 @@ new DateRangePicker({
 ```
 
 <br>
+
+## Methods
+
+`DatePicker`, `DateRangePicker` and `DateTimePicker` all provide the following methods:
+
+| Method | Description |
+|------|------|
+| `getValue()` | Get the current value, or `undefined` when empty |
+| `setValue(value?)` | Set the value without recreating the component, triggering validation and `onChange`; pass `undefined` to clear |
+| `focus()` | Focus the picker |
 
 ## Parameters
 

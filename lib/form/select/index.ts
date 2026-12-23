@@ -190,8 +190,6 @@ export class Select extends FormInput {
 
   constructor(private readonly opts: SelectOpts) {
     super('wok-ui-ext-select')
-    // 与其它 ext 输入组件一致，标记 FormInput 根节点以统一校验反馈样式
-    this.el.classList.add('wok-ui-ext-form-input')
     this.options = opts.options.map(opt =>
       typeof opt === 'string' ? { label: opt, value: opt } : opt
     )

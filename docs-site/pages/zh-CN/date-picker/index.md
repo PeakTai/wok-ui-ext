@@ -8,7 +8,7 @@ description: 日期选择器组件用于选择日期或日期范围。
 
 # 日期选择器
 
-日期选择器（DatePicker）用于选择单个日期，日期范围选择器（DateRangePicker）用于选择日期区间。
+日期选择器（DatePicker）用于选择单个日期，日期范围选择器（DateRangePicker）用于选择日期区间。有值时触发器右侧会显示清除按钮，点击可一键清空。
 
 ## 基本用法
 
@@ -185,6 +185,16 @@ new DateRangePicker({
 ```
 
 <br>
+
+## 方法
+
+`DatePicker`、`DateRangePicker`、`DateTimePicker` 均提供以下方法：
+
+| 方法 | 说明 |
+|------|------|
+| `getValue()` | 获取当前选中的值，未选择时为 `undefined` |
+| `setValue(value?)` | 设置选中的值（不会重新创建组件），并触发校验与 `onChange`；传 `undefined` 清空 |
+| `focus()` | 让选择器获得焦点 |
 
 ## 参数
 

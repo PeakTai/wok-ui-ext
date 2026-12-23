@@ -23,6 +23,8 @@ wok-ui-ext 在 wok-ui 表单体系之上，扩展了 `Form` 与 `FormItem` 组�
 | `labelWidth` | `string \| number` | `120px` | 输入框标题的宽度 |
 | `labelPosition` | `'top' \| 'left'` | `'left'` | 标题在上方还是左侧 |
 | `labelBold` | `boolean` | `false` | 标题是否加粗 |
+| `labelSize` | `'default' \| 'small'` | `'default'` | 标题字号档位，`small` 使用小号字（用于嵌入编辑器等紧凑场景） |
+| `labelAlign` | `'left' \| 'right'` | `'right'` | 标题水平对齐方式，仅 `labelPosition: 'left'` 时生效（`top` 布局始终左对齐）；国际化长标题场景建议使用 `left` |
 
 其余选项（`children`、`onSubmit`、`autocomplete`、`feedbackMode` 等）与 wok-ui `Form` 完全一致，详情请参阅 wok-ui 表单文档。
 
@@ -33,8 +35,9 @@ wok-ui-ext 在 wok-ui 表单体系之上，扩展了 `Form` 与 `FormItem` 组�
 | 参数 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `label` | `ConvertibleModule` | — | 标题内容 |
-| `labelWidth` | `number` | — | 标题宽度（px），不传时继承 Form 的 `labelWidth` |
+| `labelWidth` | `number \| string` | — | 标题宽度（px 或 CSS 长度），不传时继承 Form 的 `labelWidth` |
 | `required` | `boolean` | `false` | 是否必填，为 `true` 时标题前显示红色星号 |
+| `labelPosition` | `'top' \| 'left'` | — | 标题位置，不传时继承 Form 的 `labelPosition`；传值可局部覆盖（如在 top 表单中让某一项标题与控件同行） |
 | `input` | `SubModulesOpt` | — | 内容输入模块，一般传入 wok-ui 的表单输入组件 |
 
 > 注意：`FormItem` 只是容器，它内部的输入控件依然会被 `Form` 递归识别并参与整体校验，无需额外处理。
@@ -57,6 +60,7 @@ const formData = {
 new Form({
   labelWidth: 110,
   labelBold: true,
+  labelSize: 'small',
   children: [
     new FormItem({
       label: 'Name',
@@ -194,6 +198,18 @@ showFormModal({
           { label: 'Product', value: 'product' }
         ],
         onChange: val => (formData.department = val)
+      })
+    }),
+    new SpacerRelaxed(),
+    // 局部覆盖表单默认的 labelPosition（showFormModal 内为 top），让标题与开关同行
+    // 并用 labelWidth 收窄该短标题的宽度，使标题更靠左、控件紧随其后
+    new FormItem({
+      label: 'Active',
+      labelPosition: 'left',
+      labelWidth: 60,
+      input: new Switch({
+        checked: formData.active,
+        onChange: checked => (formData.active = checked)
       })
     })
   ],

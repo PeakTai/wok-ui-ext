@@ -1,3 +1,8 @@
+// 复用表单控件外观基类（.wok-ui-ext-form-control 及其尺寸档位），
+// 使校验反馈样式 .wok-ui-ext-form-control ~ .invalid-feedback 生效。
+// 放在容器样式之前，保证触发器自己的布局/内边距覆盖基类默认值
+@import '../form/text-input/style.less';
+
 // ─── DatePicker 容器 ────────────────────────────────
 
 .wok-ui-ext-date-picker {
@@ -38,6 +43,44 @@
 
   &:hover {
     border-color: var(--color-primary);
+  }
+
+  // 文本：占满剩余空间，过长自动省略
+  > .wok-ui-ext-date-picker-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // 清除按钮：有值且未禁用时显示
+  > .wok-ui-ext-date-picker-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-left: var(--gap-xs);
+    border-radius: 50%;
+    color: var(--text-muted);
+    cursor: pointer;
+    opacity: 0.6;
+    user-select: none;
+    transition: opacity var(--transition-speed), background var(--transition-speed),
+      color var(--transition-speed);
+
+    > .wok-ui-svg-icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:hover {
+      opacity: 1;
+      color: var(--text-primary);
+      background: var(--divider-color);
+    }
   }
 
   &.placeholder {

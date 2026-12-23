@@ -20,8 +20,6 @@ export function applyFormControlSkin(
   input: HTMLInputElement | HTMLTextAreaElement,
   size?: FormControlSize
 ): void {
-  // 给 FormInput 根节点打标记，用于统一 ext 输入的校验反馈样式
-  input.parentElement?.classList.add('wok-ui-ext-form-input')
   // 彻底覆盖类名，丢弃 wok-ui 的 .wok-ui-input 样式
   input.className = 'wok-ui-ext-form-control'
   // 移除 wok-ui 基于 getSize() 设置的字号变量

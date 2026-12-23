@@ -8,7 +8,7 @@ description: Month picker component for selecting a month of a year.
 
 # Month Picker
 
-MonthPicker is used to select a month of a year. Click the trigger to open the month panel; the header shows the current year and can switch years left/right, with 12 months laid out in 2 columns × 6 rows.
+MonthPicker is used to select a month of a year. Click the trigger to open the month panel; the header shows the current year and can switch years left/right, with 12 months laid out in 2 columns × 6 rows. When a value is selected, a clear button appears on the right of the trigger to reset it to empty.
 
 ## Basic Usage
 

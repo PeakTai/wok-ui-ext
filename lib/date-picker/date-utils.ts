@@ -11,7 +11,7 @@ export function datePickerSizeClass(size?: FormControlSize): string {
 
 /**
  * 日期选择器触发器的基础类名：
- * 复用表单控件外观基类，使校验反馈样式（.wok-ui-ext-form-control ~ .invalid-feedback）自动生效
+ * 复用表单控件外观基类，使校验反馈样式（.wok-ui-ext-form-control ~ .invalid-feedback / .wok-ui-invalid-feedback）自动生效
  */
 export const DATE_PICKER_TRIGGER_CLASSES = [
   'wok-ui-ext-form-control',

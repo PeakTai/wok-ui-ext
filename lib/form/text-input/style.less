@@ -46,8 +46,11 @@
 
 // 校验反馈文字：统一使用小号字与危险色（脱离 Form 单独使用时也生效）
 // 通过控件后置兄弟选择器命中，任何使用 .wok-ui-ext-form-control 的组件都自动获得样式
+// 兼容新旧 wok-ui：<=1.1.0 类名为 .invalid-feedback，新版本统一加了 wok-ui- 前缀为 .wok-ui-invalid-feedback
 .wok-ui-ext-form-control ~ .invalid-feedback,
-.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control ~ .invalid-feedback {
+.wok-ui-ext-form-control ~ .wok-ui-invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control ~ .invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control ~ .wok-ui-invalid-feedback {
   // 左侧缩进与控件内文字的起始位置对齐
   padding-left: var(--padding-md);
   font-size: var(--font-size-xs);
@@ -57,11 +60,15 @@
 
 // 跟随控件尺寸档位的横向内边距
 .wok-ui-ext-form-control.wok-ui-ext-small ~ .invalid-feedback,
-.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control.wok-ui-ext-small ~ .invalid-feedback {
+.wok-ui-ext-form-control.wok-ui-ext-small ~ .wok-ui-invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control.wok-ui-ext-small ~ .invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control.wok-ui-ext-small ~ .wok-ui-invalid-feedback {
   padding-left: var(--padding-sm);
 }
 
 .wok-ui-ext-form-control.wok-ui-ext-large ~ .invalid-feedback,
-.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control.wok-ui-ext-large ~ .invalid-feedback {
+.wok-ui-ext-form-control.wok-ui-ext-large ~ .wok-ui-invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control.wok-ui-ext-large ~ .invalid-feedback,
+.wok-ui-form .wok-ui-form-input > .wok-ui-ext-form-control.wok-ui-ext-large ~ .wok-ui-invalid-feedback {
   padding-left: var(--padding-lg);
 }

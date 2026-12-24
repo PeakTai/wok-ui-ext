@@ -132,6 +132,28 @@ new Button({ icon: new IconTimes(), type: 'danger', ariaLabel: 'Close' })
 
 <br>
 
+## Loading State
+
+Toggle the loading state via `setLoading`: the button disables itself, shows a spinner, and blocks repeated clicks.
+
+```ts
+const btn = new Button({
+  text: 'Submit',
+  type: 'primary',
+  onClick: () => {
+    btn.setLoading(true)
+    setTimeout(() => btn.setLoading(false), 2000)
+  }
+})
+```
+
+<br>
+
+```demo @docs/pages/demos/button/demo8.ts
+```
+
+<br>
+
 ## Parameters
 
 | Parameter | Type | Default | Description |
@@ -140,6 +162,7 @@ new Button({ icon: new IconTimes(), type: 'danger', ariaLabel: 'Close' })
 | type | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'secondary' \| 'dashed' \| 'ghost'` | `'default'` | Button type |
 | size | `'small' \| 'default' \| 'large'` | `'default'` | Button size |
 | disabled | `boolean` | `false` | Whether it is disabled |
+| loading | `boolean` | `false` | Whether it is in the loading state; the button is disabled with a spinner while loading |
 | block | `boolean` | `false` | Whether it fills the full width of the parent container |
 | formType | `'submit' \| 'reset'` | — | Form submission type |
 | icon | [`IconInput`](/en/icons.html) | — | Button icon |
@@ -147,3 +170,33 @@ new Button({ icon: new IconTimes(), type: 'danger', ariaLabel: 'Close' })
 | classNames | `string[]` | — | Custom class names appended to the button element |
 | attrs | `Record<string, string>` | — | Custom attributes appended to the button element (e.g. aria-*, data-*) |
 | onClick | `(evt: MouseEvent) => void` | — | Click callback |
+
+## Methods
+
+After creation, a button can be updated without re-rendering the whole component. All methods return `this` so calls can be chained.
+
+```ts
+const btn = new Button({ text: 'Submit', type: 'primary' })
+btn.setText('Saving...')
+btn.setIcon(new IconCircleNotch())
+btn.setLoading(true)
+```
+
+| Method | Type | Description |
+|------|------|------|
+| setText | `(text?: string) => this` | Changes the button text; omitting it or passing an empty string removes the text, and the button becomes icon-only when an icon exists |
+| setIcon | `(icon?: IconInput) => this` | Replaces the button icon; omitting it removes the icon |
+| setDisabled | `(disabled: boolean) => this` | Toggles the disabled state; the button stays disabled while loading |
+| setType | `(type: ButtonType) => this` | Changes the button type |
+| setSize | `(size: ButtonSize) => this` | Changes the size tier |
+| setBlock | `(block: boolean) => this` | Toggles full-width block layout |
+| setLoading | `(loading: boolean) => this` | Toggles the loading state: disables the button, shows a spinner and blocks click callbacks |
+| setAriaLabel | `(label?: string) => this` | Sets the accessible label; omitting it removes it |
+| setOnClick | `(handler?: (evt: MouseEvent) => void) => this` | Replaces the click callback; omitting it clears it |
+
+<br>
+
+The following demo shows the target button being updated at runtime via these methods (`setLoading`, `setAriaLabel` and `setOnClick` are not demonstrated here):
+
+```demo @docs/pages/demos/button/demo9.ts
+```

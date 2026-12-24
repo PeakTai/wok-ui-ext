@@ -132,6 +132,28 @@ new Button({ icon: new IconTimes(), type: 'danger', ariaLabel: 'Close' })
 
 <br>
 
+## 加载状态
+
+通过 `setLoading` 切换加载态：按钮自动禁用、显示旋转图标，并阻止重复点击。
+
+```ts
+const btn = new Button({
+  text: 'Submit',
+  type: 'primary',
+  onClick: () => {
+    btn.setLoading(true)
+    setTimeout(() => btn.setLoading(false), 2000)
+  }
+})
+```
+
+<br>
+
+```demo @docs/pages/demos/button/demo8.ts
+```
+
+<br>
+
 ## 参数
 
 | 参数 | 类型 | 默认值 | 说明 |
@@ -140,6 +162,7 @@ new Button({ icon: new IconTimes(), type: 'danger', ariaLabel: 'Close' })
 | type | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'secondary' \| 'dashed' \| 'ghost'` | `'default'` | 按钮类型 |
 | size | `'small' \| 'default' \| 'large'` | `'default'` | 按钮尺寸 |
 | disabled | `boolean` | `false` | 是否禁用 |
+| loading | `boolean` | `false` | 是否处于加载态，加载态下自动禁用并显示旋转图标 |
 | block | `boolean` | `false` | 是否占满父容器宽度 |
 | formType | `'submit' \| 'reset'` | — | 表单提交类型 |
 | icon | [`IconInput`](/zh-CN/icons.html) | — | 按钮图标 |
@@ -147,3 +170,33 @@ new Button({ icon: new IconTimes(), type: 'danger', ariaLabel: 'Close' })
 | classNames | `string[]` | — | 附加到按钮元素的自定义 class |
 | attrs | `Record<string, string>` | — | 附加到按钮元素的自定义属性（如 aria-*、data-*） |
 | onClick | `(evt: MouseEvent) => void` | — | 点击回调 |
+
+## 动态方法
+
+按钮创建后，可以通过以下方法在不重新渲染按钮的情况下修改状态，所有方法均返回 `this`，支持链式调用。
+
+```ts
+const btn = new Button({ text: 'Submit', type: 'primary' })
+btn.setText('Saving...')
+btn.setIcon(new IconCircleNotch())
+btn.setLoading(true)
+```
+
+| 方法 | 类型 | 说明 |
+|------|------|------|
+| setText | `(text?: string) => this` | 修改按钮文本；不传或传空字符串时移除文本，有图标则自动切换为纯图标按钮 |
+| setIcon | `(icon?: IconInput) => this` | 替换按钮图标；不传则移除图标 |
+| setDisabled | `(disabled: boolean) => this` | 切换禁用状态；加载态下按钮始终禁用 |
+| setType | `(type: ButtonType) => this` | 切换按钮类型 |
+| setSize | `(size: ButtonSize) => this` | 切换尺寸档位 |
+| setBlock | `(block: boolean) => this` | 切换块级占满宽度 |
+| setLoading | `(loading: boolean) => this` | 切换加载态：自动禁用、显示旋转图标并阻止点击回调 |
+| setAriaLabel | `(label?: string) => this` | 修改无障碍标签；不传则移除 |
+| setOnClick | `(handler?: (evt: MouseEvent) => void) => this` | 替换点击回调；不传则清除 |
+
+<br>
+
+下面的演示展示目标按钮如何被运行时方法实时修改（`setLoading`、`setAriaLabel`、`setOnClick` 不单独演示）：
+
+```demo @docs/pages/demos/button/demo9.ts
+```

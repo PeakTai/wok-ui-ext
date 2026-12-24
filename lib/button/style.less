@@ -34,6 +34,20 @@
     }
   }
 
+  // 加载图标容器：复用图标尺寸规则，并持续旋转
+  .wok-ui-ext-btn-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+    font-size: 1em;
+
+    & > div {
+      animation: wok-ui-ext-btn-spin 1s linear infinite;
+    }
+  }
+
   // 除默认按钮外，字体图标与按钮文字同色
   &:not(.wok-ui-ext-default) .wok-ui-ext-btn-icon > i {
     color: inherit;
@@ -197,8 +211,22 @@
     }
   }
 
+  &.wok-ui-ext-loading {
+    cursor: wait;
+  }
+
   &.wok-ui-ext-block {
     display: flex;
     width: 100%;
+  }
+}
+
+@keyframes wok-ui-ext-btn-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
   }
 }

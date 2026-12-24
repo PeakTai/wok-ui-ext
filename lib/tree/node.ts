@@ -86,6 +86,11 @@ export class Node<T extends TreeNodeData> extends FullRenderingModule {
   ) {
     super(document.createElement('li'))
     this.el.classList.add('wok-ui-ext-tree-node')
+    // 首次渲染禁用高度过渡，避免“初始即展开”的子节点列表参与首帧动画
+    this.el.classList.add('wok-ui-ext-tree-no-anim')
+    requestAnimationFrame(() => {
+      this.el.classList.remove('wok-ui-ext-tree-no-anim')
+    })
     this.data = opts.data
     this.level = opts.level
 
@@ -218,6 +223,8 @@ export class Node<T extends TreeNodeData> extends FullRenderingModule {
     // 高度更新完成后，再改样式，才能触发动画
     setTimeout(() => {
       this.el.classList.add('wok-ui-ext-folded')
+      // 强制重排，促使 webview 丢弃可能被冻结的动画中间帧
+      void this.el.offsetHeight
     }, 0)
     this.opts.onFold(this)
   }
@@ -241,6 +248,8 @@ export class Node<T extends TreeNodeData> extends FullRenderingModule {
     // 否则子节点再伸展会无法撑开
     setTimeout(() => {
       subNodesEl.style.height = 'auto'
+      // 强制重排，促使 webview 丢弃可能被冻结的动画中间帧
+      void this.el.offsetHeight
     }, 300)
     this.opts.onUnfold(this)
   }
@@ -290,7 +299,9 @@ export class Node<T extends TreeNodeData> extends FullRenderingModule {
     this.data.children.push(data)
     this.render()
     if (!this.data.unfolded) {
-      setTimeout(() => this.unfold(), 100)
+      this.data.unfolded = true
+      this.updateInfo()
+      this.el.classList.remove('wok-ui-ext-folded')
     }
   }
 

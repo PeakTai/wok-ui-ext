@@ -64,6 +64,11 @@ ul.wok-ui-ext-tree {
       position: relative;
     }
 
+    // 首次渲染时禁用过渡动画
+    &.wok-ui-ext-tree-no-anim > ul.wok-ui-ext-sub-nodes {
+      transition: none;
+    }
+
     &.wok-ui-ext-unselectable > .wok-ui-ext-node-info {
       color: var(--text-disabled);
     }

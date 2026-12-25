@@ -103,6 +103,7 @@
 // 挂载到 body 的浮层，定位与层级由 FloatingLayer 处理（fixed + var(--z-index-floating)）
 
 .wok-ui-ext-date-picker-popup {
+  max-width: calc(100vw - 16px);
   background: var(--bg-card);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
@@ -114,7 +115,8 @@
 
 .wok-ui-ext-calendar-panel {
   padding: var(--padding-md) var(--padding-lg) var(--padding-lg);
-  width: 304px;
+  // 窄屏时收缩到视口内，减去浮层左右边距与边框
+  width: min(304px, calc(100vw - 18px));
 }
 
 .wok-ui-ext-calendar-header {
@@ -258,7 +260,7 @@
 
 .wok-ui-ext-month-panel {
   padding: var(--padding-md) var(--padding-lg) var(--padding-lg);
-  width: 304px;
+  width: min(304px, calc(100vw - 18px));
 }
 
 .wok-ui-ext-month-grid {

@@ -115,9 +115,14 @@ export class DateRangePicker extends FormInput {
         onMonthChange: () => {}
       })
 
+    // 两个面板并排需要约 610px，窄屏放不下时只渲染一个面板，通过面板上的翻月/翻年按钮切换月份
+    const panels =
+      window.innerWidth < 640
+        ? [buildPanel(leftYear, leftMonth)]
+        : [buildPanel(leftYear, leftMonth), buildPanel(rightDate.getFullYear(), rightDate.getMonth())]
     const popup = new DatePickerLayer({
       target: this.el,
-      panels: [buildPanel(leftYear, leftMonth), buildPanel(rightDate.getFullYear(), rightDate.getMonth())],
+      panels,
       onClose: () => {
         if (this.popup !== popup) {
           return

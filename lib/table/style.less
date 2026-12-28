@@ -100,11 +100,15 @@
     right: 0;
   }
 
-  // 空状态
-  .empty-state {
-    padding: 70px var(--padding-lg);
-    background-color: var(--bg-body);
-    border-radius: 0;
+  // 空状态：横向滚动时保持相对可视区域居中
+  .wok-ui-ext-table-empty-row td {
+    padding: 0;
+  }
+
+  .wok-ui-ext-table-empty {
+    position: sticky;
+    left: 0;
+    width: 100%;
   }
 }
 

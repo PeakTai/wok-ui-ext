@@ -41,10 +41,15 @@ export class Body<T> extends Module {
       const emptyText = opts.emptyDesc || getWokUiExtI18n().buildMsg('table-empty')
       this.addChild({
         tag: 'tr',
+        classNames: 'wok-ui-ext-table-empty-row',
         children: {
           tag: 'td',
           attrs: { colspan: String(visibleCount || 1) },
-          children: new Empty({ text: emptyText, noBorder: true })
+          children: {
+            tag: 'div',
+            classNames: 'wok-ui-ext-table-empty',
+            children: new Empty({ text: emptyText, noBorder: true })
+          }
         }
       })
     }

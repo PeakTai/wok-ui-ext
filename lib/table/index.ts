@@ -94,7 +94,11 @@ export class Table<T> extends FullRenderingModule {
     this.render()
   }
 
+  private emptyObserver?: ResizeObserver
+
   protected buildContent(): void {
+    this.emptyObserver?.disconnect()
+    this.emptyObserver = undefined
     this.addChild({
       tag: 'table',
       classNames: 'wok-ui-ext-table-inner',
@@ -115,6 +119,21 @@ export class Table<T> extends FullRenderingModule {
         )
       }
     })
+    // 空状态宽度同步为可视区域宽度，避免合并单元格过宽导致不居中
+    if (!this.opts.list.length) {
+      const empty = this.el.querySelector<HTMLElement>('.wok-ui-ext-table-empty')
+      if (empty && typeof ResizeObserver !== 'undefined') {
+        this.emptyObserver = new ResizeObserver(() => {
+          empty.style.width = `${this.el.clientWidth}px`
+        })
+        this.emptyObserver.observe(this.el)
+      }
+    }
+  }
+
+  destroy(): void {
+    this.emptyObserver?.disconnect()
+    super.destroy()
   }
 }
 

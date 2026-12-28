@@ -61,7 +61,7 @@ new Table({
   fixedHeader: true,
   height: 300,
   cols: [
-    new TableColumn({ name: 'Name', content: user => user.name }),
+    new TableColumn({ name: 'Name', fixed: true, content: user => user.name }),
     new TableColumn({ name: 'Age', content: user => `${user.age}` }),
     new TableColumn({ name: 'Email', content: user => user.email })
   ]
@@ -82,7 +82,15 @@ An empty state description is shown when the data list is empty, customizable vi
 ```ts
 new Table({
   list: [],
-  cols: [new TableColumn({ name: 'Name', content: user => user.name })],
+  cols: [
+    new TableColumn({ name: 'Name', width: 140, content: user => user.name }),
+    new TableColumn({ name: 'Age', width: 80, content: user => `${user.age}` }),
+    new TableColumn({ name: 'Email', width: 200, content: user => user.email }),
+    new TableColumn({ name: 'Department', width: 140, content: user => user.department }),
+    new TableColumn({ name: 'City', width: 120, content: user => user.city }),
+    new TableColumn({ name: 'Phone', width: 160, content: user => user.phone }),
+    new TableColumn({ name: 'Status', width: 100, content: user => user.status })
+  ],
   emptyDesc: 'No data'
 })
 ```

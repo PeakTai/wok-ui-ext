@@ -28,7 +28,7 @@ export default class Demo3 extends DivModule {
       height: 300,
       list: users,
       cols: [
-        new TableColumn({ name: 'Name', width: 140, content: row => row.name }),
+        new TableColumn({ name: 'Name', width: 140, fixed: true, content: row => row.name }),
         new TableColumn({ name: 'Age', width: 80, content: row => `${row.age}` }),
         new TableColumn({ name: 'Email', width: 200, content: row => row.email }),
         new TableColumn({ name: 'Department', width: 140, content: row => row.department }),

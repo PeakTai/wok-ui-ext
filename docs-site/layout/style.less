@@ -111,37 +111,6 @@
   overflow-y: auto;
 }
 
-// ---- 菜单与正文滚动条（用主题变量，深色模式下不刺眼） ----
-.docs-menu,
-.docs-content {
-  // Firefox
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-medium) transparent;
-
-  // WebKit
-  &::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: var(--border-medium);
-    border-radius: var(--radius-full);
-
-    &:hover {
-      background: var(--border-dark);
-    }
-  }
-
-  &::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-}
-
 // ---- 移动端 ----
 @media (max-width: 767px) {
   .docs-header {
@@ -371,31 +340,6 @@ body.theme-dark {
   gap: 6px;
   max-height: 360px;
   overflow-y: auto;
-  // 滚动条跟随主题令牌，深色主题下不会出现白色轨道
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-
-  &::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: var(--scrollbar-track);
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
-    border-radius: var(--radius-full);
-
-    &:hover {
-      background: var(--border-dark);
-    }
-  }
-
-  &::-webkit-scrollbar-corner {
-    background: transparent;
-  }
 }
 
 .docs-search-item {
